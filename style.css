@@ -1,83 +1,28 @@
-/* navbar */
-.nav-pills .nav-link.active {
-    background-color: #454545;
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
 }
 
-/* landing page hero section */
-.hero-section {
-    background-image: 
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-        url("https://wallpapers.com/images/hd/horror-movie-collage-1920-x-1080-x5qzkf99dsj4b8w7.jpg");
-    background-size: cover;
-    background-repeat: no-repeat;
+.navbar {
+    display: flex;
+    flex: row;
+    position: sticky;
+    background-color: #212529;
 }
 
-.hero-image {
-    object-fit: contain;
+.navbar-buttons {
+    display: flex;
+    flex: row;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* landing page top movies */
-.top-movies {
-    transform: translate(0px, -20px);
+.hamburger-button {
+    display: none;
 }
 
-.top-movies > .container-fluid {
-    border-radius: 100% / 50px;
-    background-color: rgba(var(--bs-dark-rgb), 1);
-    overflow: hidden;
-}
-
-.top-movies-posters {
-    scroll-snap-type: x mandatory;
-}
-
-.top-movies-posters::-webkit-scrollbar {
-    height: 8px;
-}
-
-.top-movies-posters::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.top-movies-posters::-webkit-scrollbar-thumb {
-    background: rgba(var(--bs-light-rgb), 1);
-    border-radius: 10px;
-}
-
-.top-movie-poster {
-    object-fit: contain;
-    width: 200px;
-}
-
-.top-movie-container {
-    scroll-snap-align: start;
-    position: relative;
-}
-
-.top-movie-ranking {
-    position: absolute;
-    font-size: 60px;
-    color: var(--bs-warning);
-    -webkit-text-fill-color: var(--bs-warning);
-    -webkit-text-stroke-width: 3px;
-    -webkit-text-stroke-color: var(--bs-warning);
-    z-index: 2;
-}
-
-.top-movie-ranking::before {
-    content: attr(shadow);
-    position: absolute;
-    top: 5px;
-    left: 2px;
-    font-weight: 2000;
-    color: black;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke-width: 2px;
-    -webkit-text-stroke-color: black;
-    z-index: 1;
-}
-
-/* landing page footer */
-footer-links {
-    color: var(--bs-gray-200) !important;
-}
+/* .notflix-logo {
+    height: 24;
+    object-fit: cover;
+} */
