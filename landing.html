@@ -8,6 +8,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body class="bg-dark">
@@ -25,19 +27,19 @@
             <div class="collapse navbar-collapse bg-dark" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-pills">
                     <li class="nav-item">
-                        <a class="nav-link active text-light px-3 px-md-2" aria-current="page" href="#">Home</a>
+                        <a class="nav-link active text-light px-3 px-md-2" aria-current="page" href="landing.html">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-light px-3 px-md-2" href="#">Movies</a>
+                        <a class="nav-link text-light px-3 px-md-2" href="movie-details.html">Movies</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-light px-3 px-md-2" href="#" role="button"
+                        <a class="nav-link dropdown-toggle text-light px-3 px-md-2" href="games.html" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             Games
                         </a>
                         <ul class="dropdown-menu bg-dark">
-                            <li><a class="dropdown-item text-light" href="#">Movie Puzzle</a></li>
-                            <li><a class="dropdown-item text-light" href="#">Guess the Movie</a></li>
+                            <li><a class="dropdown-item text-light" href="puzzle.html">Movie Puzzle</a></li>
+                            <li><a class="dropdown-item text-light" href="guess-the-movie.html">Guess the Movie</a></li>
                             <li><a class="dropdown-item text-light" href="#">Something else here</a></li>
                         </ul>
                     </li>
@@ -50,8 +52,9 @@
         </div>
     </nav>
 
-    <section class="hero-section container-fluid py-5 px-4">
-        <div class="row py-3 py-md-5">
+    <!-- hero section -->
+    <header class="hero-section container-fluid py-5 px-4">
+        <div class="row py-5 py-md-5">
             <div class="col-12 col-md-8 col-lg-7 col-xxl-6 px-5 text-center text-md-end">
                 <div class="hero-title fs-1 fw-bold text-light my-0 my-md-2 text-center text-md-end">Unlimited
                     Entertainment</div>
@@ -71,109 +74,87 @@
                 <img src="images/jjk-chars.png" alt="hero image" class="hero-image img-fluid ps-md-0 pe-md-4">
             </div>
         </div>
-    </section>
+    </header>
 
     <section class="top-movies">
-        <div class="container-fluid p-4 border-top border-warning">
+        <div class="container-fluid p-4 border-top border-warning px-2 px-sm-3 ps-md-5 pe-md-4">
             <div class="d-flex flex-md-row gap-3 flex-column-reverse pt-5 pb-3">
 
                 <!-- scrollable movies list -->
-                <div class="top-movies-posters d-flex overflow-x-scroll text-nowrap p-0 gap-3">
+                <div class="top-movies-posters d-flex overflow-x-scroll text-nowrap py-0 ms-md-5 me-md-3 gap-3">
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://www.movieposters.com/cdn/shop/files/Odyssey2001_21e4c6f3-3580-4922-b125-5feda1064da0.jpg?v=1763492919&width=250"
                                 alt="poster of a space oddyssey" class="top-movie-poster">
                         </a>
                     </div>
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://cdn.shopify.com/s/files/1/0057/3728/3618/files/homealone.124915_500x749.jpg?v=1762475830"
                                 alt="poster of home alone" class="top-movie-poster">
                         </a>
                     </div>
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://cdn.shopify.com/s/files/1/0057/3728/3618/files/PulpFiction.Ver1_500x749.jpg?v=1762475243"
                                 alt="poster of pulp fiction" class="top-movie-poster">
                         </a>
                     </div>
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://cdn.shopify.com/s/files/1/0057/3728/3618/products/6cd691e19fffbe57b353cb120deaeb8f_8489d7bf-24ba-4848-9d0f-11f20cb35025_500x749.jpg?v=1762461207"
                                 alt="poster of star wars" class="top-movie-poster">
                         </a>
                     </div>
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://cdn.shopify.com/s/files/1/0057/3728/3618/files/darkknight.building.24x36_20e90057-f673-4cc3-9ce7-7b0d3eeb7d83_500x749.jpg?v=1762974221"
                                 alt="poster of the dark knight" class="top-movie-poster">
                         </a>
                     </div>
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://cdn.shopify.com/s/files/1/0057/3728/3618/files/jurassicpark.mpw_500x749.jpg?v=1762464743"
                                 alt="poster of jurassic park" class="top-movie-poster">
                         </a>
                     </div>
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://cdn.shopify.com/s/files/1/0057/3728/3618/files/66d3eedf796dda113fbeb00434dded5f_567e1791-ebce-41c4-9af2-98e47367a3bd_500x749.jpg?v=1762974222"
                                 alt="poster of christmas vacation" class="top-movie-poster">
                         </a>
                     </div>
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://cdn.shopify.com/s/files/1/0057/3728/3618/files/Jaws_428e4c0f-68bf-432a-805d-f5c01c404aaa_500x749.jpg?v=1762507204"
                                 alt="poster of jaws" class="top-movie-poster">
                         </a>
                     </div>
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://cdn.shopify.com/s/files/1/0057/3728/3618/products/7d3e10f2161704190ddb29f2736d69fb_6a0783cc-d2fe-420d-ae72-0a0c467db7bf_500x749.jpg?v=1762495365"
                                 alt="poster of rocky" class="top-movie-poster">
                         </a>
                     </div>
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://cdn.shopify.com/s/files/1/0057/3728/3618/products/609df06d7c2b5fb3125f16a7e4e34152_592ed277-d9d9-4400-af4b-f793370e5f54_500x749.jpg?v=1762481171"
                                 alt="poster of raiders of the lost ark" class="top-movie-poster">
                         </a>
                     </div>
                     <div class="container top-movie-container">
-                        <a href="movie-details.html">
-                            <div class="movie-ranking">
-                                
-                            </div>
+                        <a href="movie-details.html" class="text-decoration-none">
+                            <div class="top-movie-ranking text-light"></div>
                             <img src="https://cdn.shopify.com/s/files/1/0057/3728/3618/files/interstellar-139400_500x749.jpg?v=1762974876"
                                 alt="poster of interstellar" class="top-movie-poster">
                         </a>
@@ -189,11 +170,79 @@
         </div>
     </section>
 
+    <footer>
+        <div class="container-fluid
+        bg-black 
+        py-3 py-md-4 
+        px-5">
+            <div class="row">
+                <div class="col-12 col-lg-4 py-3">
+                    <div class="row footer-links fw-bold">
+                        Contact Info
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links">Jl. Notflix No. 123, Surabaya, Indoesia</a>
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links">+62 012-3456-7890</a>
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links">haha@notflix.com</a>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4 py-3">
+                    <div class="row footer-links fw-bold">
+                        Legal Links
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links">Privacy Policy</a>
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links">Terms of Service</a>
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links">Disclaimer</a>
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links">Copyright Policy</a>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4 py-3">
+                    <div class="row footer-links fw-bold">
+                        Socials
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links"><i class="fa-brands fa-facebook pe-2"></i>Facebook</a>
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links"><i class="fa-brands fa-instagram pe-2"></i>Instagram</a>
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links"><i class="fa-brands fa-x-twitter pe-2"></i>X</a>
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links"><i class="fa-brands fa-linkedin pe-2"></i>LinkedIn</a>
+                    </div>
+                    <div class="row">
+                        <a href="#" class="footer-links"><i class="fa-brands fa-youtube pe-2"></i>Youtube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="text-center footer-links">
+                    &copy; 2025 Notflix. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
     <script>
-        let topMovieRankings = getElementsByClassName("top-movie-container").children;
+        let topMovieRankings = document.getElementsByClassName("top-movie-ranking");
         console.log()
-        for (let rank in topMovieRankings) {
-            document.write(`<div class="text-light">${rank}</div><br>`);
+        for (let i = 0; i < topMovieRankings.length; i++) {
+            topMovieRankings[i].innerHTML = i + 1;
+            // for shadow
+            topMovieRankings[i].setAttribute("shadow", i + 1);
         }
     </script>
 
