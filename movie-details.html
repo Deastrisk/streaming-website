@@ -10,42 +10,39 @@
 
 <body class="bg-dark">
     <header class="navbar">
-        <a href="landing.html">
+        <a href="landing.html" class="navbar-logo">
             <img src="images/notflix.png" alt="Notflix logo" class="notflix-logo">
-        </a>
+        </a>    
 
-        <div class="nav-buttons">
-            <!-- hidden when minwidth: 768px -->
-            <button type="button" class="hamburger-button">
-                ☰
-            </button>
+        <!-- hidden when minwidth: 768px -->
+        <button type="button" class="hamburger-button">
+            ☰
+        </button>
     
-            <!-- shown when min-width: 768px  -->
-            <div class="navbar-section">
-                <div class="navbar-pages">
-                    <a href="landing.html">Home</a>
-                    <a href="movie-details.html">Movies</a>
-                    <button class="games-dropdown-toggle">Games &blacktriangledown;</button>
-                    <div class="games-dropdown">
-                        <a href="puzzle.html">Puzzle</a>
-                        <a href="guess-the-movie.html">Guess the Movie</a>
-                        <a href="#">Something else here</a>
-                    </div>
-                </div>
-            </div>
+        <!-- shown when min-width: 768px or dropdown is on -->
+        <div class="navbar-pages">
+            <a href="landing.html" class="nav-item">Home</a>
+            <a href="movie-details.html" class="nav-item active">Movies</a>
+            <a href="rearrange-the-movie.html" class="nav-item">Game</a>
+        </div>
     
-            <div class="navbar-section">
-                <form class="search-form">
-                    <input class="search-bar" type="search" placeholder="Search Movies" aria-label="Search"/>
-                    <button class="search-button" type="submit">Search</button>
-                </form>
-            </div>
+        <div class="navbar-search">
+            <form class="search-form">
+                <input class="search-bar" type="search" placeholder="Search Movies" aria-label="Search"/>
+                <button class="search-button" type="submit">Search</button>
+            </form>
         </div>
     </header>
 
     <!-- movie details section -->
-    <section class="movie-details">
-        
+    <section id="movie-details">
+        <div class="movie-container">
+            <div class="movie-info">
+                <h2 class="movie-title">interstellar</h2>
+                <p class="movie-dates">2014 | PG-13 | 2h 49m</p>
+                <video src="https://youtu.be/2LqzF5WauAw?si=JwnFHqL-Jj8LjmUt"></video>
+            </div>
+        </div>
     </section>
 </body>
 

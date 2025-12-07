@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&vert;</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="game-menu" class="game-page">
+        <div class="rim">
+            <h1 class="game-menu-title">Rearrange the Movie</h1>
+            <button type="button" class="play-button button" onclick="changeDisplay('game-menu', 'none'); changeDisplay('game', 'flex');">
+                START
+            </button>
+
+            <a href="landing.html" class="exit-button button">
+                EXIT
+            </a>
+
+            <button type="button" class="info-button button" onclick="changeDisplay('info', 'grid')">
+                DETAILS
+            </button>
+
+            <div id="info">
+                <h2 class="info-title">Information</h2>
+                <p class="info-name">Amadeus Marcio Sutanto</p>
+                <p class="info-nrp">225117150</p>
+                <p class="info-game-name">Rearrange the Movie</p>
+                <p class="info-desc">A game where you are presented with a stack of puzzle pieces to solve. Place those pieces in the given empty space. Try to order those pieces as correctly as possible. The puzzle, when correctly placed, will form the image of a movie poster.</p>
+                <p class="info-keybinds">Click on the movie poster piece and drag to its correct place. Press done to submit and check correctness.</p>
+                <p class="info-warning">Reloading removes all progress!</p>
+                <p class="info-have-fun">Have Fun!</p>
+                <p class="info-comment">Susah juga buat estetik tanpa bootstrap...</p>
+                <button class="info-exit" onclick="changeDisplay('info', 'none')">
+                    Exit
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="game" class="game-page">
+        <div class="rim">
+            <h2 class="game-title">Rearrange the Movie</h2>
+
+            <!-- board -->
+            <div class="board">
+                <div class="empty-cells">
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                </div>
+
+                <div class="puzzle-pieces">
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                    <div class="piece"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // animates document title
+        document.addEventListener("DOMContentLoaded", () => {
+            const pageTitle = "Games";
+            const delay = 200;
+
+            for (let i = 0; i <= pageTitle.length; i++) {
+                setTimeout(() => {
+                    document.title = pageTitle.substr(0, i) + '|';
+                }, delay * i);
+            }
+
+            setTimeout(() => {
+                document.title = pageTitle;
+            }, delay * (pageTitle.length + 1));
+        })
+
+        // change display type
+        function changeDisplay(id, type) {
+            elem = document.getElementById(id);
+            elem.style.display = type;
+        }
+
+        // randomizes pieces
+        let gameStartButton = document.getElementsByClassName('play-button')[0];
+        gameStartButton.addEventListener('click', () => {
+            let pieceList = [];
+            const pieceCount = 25
+            for (let i = 0; i < pieceCount; i++) {
+                pieceList.push(i);
+            }
+
+            let rand = 0;
+            let temp = 0;
+            for (let i = 0; i < pieceCount - 1; i++) {
+                rand = Math.floor(Math.random() * (pieceCount - 1 - i)) + i;
+
+                temp = pieceList[rand];
+                pieceList[rand] = pieceList[i];
+                pieceList[i] = temp;
+            }
+
+            
+        })
+    </script>
+</body>
+</html>
