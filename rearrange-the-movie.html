@@ -108,8 +108,8 @@
             // randomizes pieces
             let rand = 0;
             let temp = 0;
-            for (let i = 0; i < pieceCount - 1; i++) {
-                rand = Math.floor(Math.random() * (pieceCount - 1 - i)) + i;
+            for (let i = 0; i < boardSize - 1; i++) {
+                rand = Math.floor(Math.random() * (boardSize - 1 - i)) + i;
 
                 swap(pieceList, rand, i);
             }
@@ -125,9 +125,7 @@
                 let x = getXLoc(i);
                 let y = getYLoc(i);
                 cell.classList = 'cell';
-                // cell.setAttribute('style', ``);
                 cell.setAttribute('style', `--data-correct-order: ${i}; --data-correct-x: ${x}; --data-correct-y: ${y};`);
-                // cell.setAttribute('style', ``);
                 board.appendChild(cell);
                 addCellClickDetection();
             }
