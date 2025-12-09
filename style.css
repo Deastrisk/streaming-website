@@ -337,3 +337,30 @@ button {
     justify-content: center;
 }
 
+:root {
+    --game-cell-size: 50px;
+    --game-board-width: 5;
+    --game-cell-gap: 2px
+}
+
+#game-board {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--game-cell-gap);
+    max-height: calc((var(--game-cell-size) + var(--game-cell-gap)) * var(--game-board-width));
+    max-width: calc((var(--game-cell-size) + var(--game-cell-gap)) * var(--game-board-width));
+    flex-wrap: wrap;
+}
+
+.cell {
+    min-height: var(--game-cell-size);
+    min-width: var(--game-cell-size);
+    background: url("https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg") center/cover no-repeat;   
+}
+
+.cell.selected {
+    outline: 3px solid #81dff2;
+    z-index: 1;
+}

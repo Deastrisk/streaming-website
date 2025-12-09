@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,11 +8,14 @@
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+    <!-- tiap page hrs ada header, main, dan footer :') -->
     <header id="game-menu" class="game-page">
         <div class="rim">
             <h1 class="game-menu-title">Rearrange the Movie</h1>
-            <button type="button" class="play-button button" onclick="changeDisplay('game-menu', 'none'); changeDisplay('game', 'flex');">
+            <button type="button" class="play-button button"
+                onclick="changeDisplay('game-menu', 'none'); changeDisplay('game', 'flex');">
                 START
             </button>
 
@@ -28,8 +32,11 @@
                 <p class="info-name">Amadeus Marcio Sutanto</p>
                 <p class="info-nrp">225117150</p>
                 <p class="info-game-name">Rearrange the Movie</p>
-                <p class="info-desc">A game where you are presented with a stack of puzzle pieces to solve. Place those pieces in the given empty space. Try to order those pieces as correctly as possible. The puzzle, when correctly placed, will form the image of a movie poster.</p>
-                <p class="info-keybinds">Click on the movie poster piece and drag to its correct place. Press done to submit and check correctness.</p>
+                <p class="info-desc">A game where you are presented with a stack of puzzle pieces to solve. Place those
+                    pieces in the given empty space. Try to order those pieces as correctly as possible. The puzzle,
+                    when correctly placed, will form the image of a movie poster.</p>
+                <p class="info-keybinds">Click on the movie poster piece and drag to its correct place. Press done to
+                    submit and check correctness.</p>
                 <p class="info-warning">Reloading removes all progress!</p>
                 <p class="info-have-fun">Have Fun!</p>
                 <p class="info-comment">Susah juga buat estetik tanpa bootstrap...</p>
@@ -45,67 +52,30 @@
             <h2 class="game-title">Rearrange the Movie</h2>
 
             <!-- board -->
-            <div class="board">
-                <div class="empty-cells">
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                    <div class="cell"></div>
-                </div>
-
-                <div class="puzzle-pieces">
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                    <div class="piece"></div>
-                </div>
+            <div id="game-board">
+                <!-- to be filled with JavaScript -->
             </div>
+
+            <button class="game-section-exit" type="button"
+                onclick="changeDisplay('game-menu', 'flex'); changeDisplay('game', 'none'); removeCells();">
+                EXIT
+            </button>
         </div>
     </section>
 
     <script>
+        let board = document.getElementById('game-board');
+        const boardSize = 25;
+        const boardWidth = 5;
+        let pieceList = [];
+        let clickCount = 0;
+        let clickData = {
+            loc: -1,
+            x: -1,
+            y: -1,
+        };
+        let gameStartButton = document.getElementsByClassName('play-button')[0];
+
         // animates document title
         document.addEventListener("DOMContentLoaded", () => {
             const pageTitle = "Games";
@@ -120,7 +90,7 @@
             setTimeout(() => {
                 document.title = pageTitle;
             }, delay * (pageTitle.length + 1));
-        })
+        });
 
         // change display type
         function changeDisplay(id, type) {
@@ -129,9 +99,7 @@
         }
 
         // randomizes pieces
-        let gameStartButton = document.getElementsByClassName('play-button')[0];
         gameStartButton.addEventListener('click', () => {
-            let pieceList = [];
             const pieceCount = 25
             for (let i = 0; i < pieceCount; i++) {
                 pieceList.push(i);
@@ -142,13 +110,101 @@
             for (let i = 0; i < pieceCount - 1; i++) {
                 rand = Math.floor(Math.random() * (pieceCount - 1 - i)) + i;
 
-                temp = pieceList[rand];
-                pieceList[rand] = pieceList[i];
-                pieceList[i] = temp;
+                swap(pieceList, rand, i);
+                // temp = pieceList[rand];
+                // pieceList[rand] = pieceList[i];
+                // pieceList[i] = temp;
             }
 
-            
-        })
+            generateCells();
+        });
+
+        // generate cells
+        function generateCells() {
+            // queries through piece list
+            for (let i of pieceList) {
+                const cell = document.createElement('button');
+                let x = getXLoc(i);
+                let y = getYLoc(i);
+                cell.classList = 'cell';
+                cell.setAttribute('data-correct-order', `${i}`);
+                cell.setAttribute('data-correct-x', `${x}`);
+                cell.setAttribute('data-correct-y', `${y}`);
+                board.appendChild(cell);
+                addCellClickDetection();
+            }
+        }
+
+        // adds click event listener to pieces
+        function addCellClickDetection() {
+            const cells = document.getElementsByClassName('cell');
+            for (let i = 0; i < cells.length; i++) {
+                document.getElementsByClassName('cell')[i].addEventListener('click', () => {
+                    // if pieces is clicked first
+                    const loc = cells[i].getAttribute('data-correct-order');
+                    handleFirstClick(loc);
+                });
+            }
+        }
+
+        // handle first clicks
+        function handleFirstClick(loc) {
+            // breaks if click count is invalid
+            // changes clicked location if click count is 1
+            if (clickCount != 0 && clickCount != 1) {
+                return 1;
+            }
+
+            cell = document.querySelector(`[data-correct-order="${loc}"]`);
+            clickCount++;
+            clickData.loc = loc;
+            clickData.x = getXLoc(loc);
+            clickData.y = getYLoc(loc);
+            console.log("loc =", loc);
+            console.log(document.querySelector(`[data-correct-order="${loc}"]`));
+            document.querySelector(`[data-correct-order="${loc}"]`).classList.add('selected');
+        }
+
+        function handleSecondClick(loc, x, y) {
+            // breaks if clicks clicked isn't 1
+            if (clickCount != 1) {
+                return 1;
+            }
+
+            // check if second clicked cell is adjacent
+            // if ()
+        }
+
+        function resetClickData() {
+            clickData = {
+                loc: -1,
+                x: -1,
+                y: -1,
+            };
+        }
+
+        function removeCells() {
+            // clears board's childrens
+            board.innerHTML = '';
+
+            // clears piece list array
+            pieceList = [];
+            // console.log(board);
+        }
+
+        function getXLoc(loc) {
+            return loc % boardWidth;
+        }
+
+        function getYLoc(loc) {
+            return Math.floor(loc / boardWidth);
+        }
+
+        // swap 2 numbers in an array
+        function swap(arr, i, j) {
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
     </script>
 </body>
+
 </html>
