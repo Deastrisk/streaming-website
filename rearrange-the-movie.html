@@ -224,9 +224,9 @@
             };
             clickCount = 0;
 
-            const selecteds = getElementsByClassName('selected');
-            for (let selected of selecteds) {
-                document.getElementsByClassName('selected').classList.remove('selected');
+            const selecteds = document.getElementsByClassName('selected');
+            for (let i = 0; i < selecteds.length; i++) {
+                document.getElementsByClassName('selected')[i].classList.remove('selected');
             }
         }
 
