@@ -373,9 +373,21 @@ button {
         calc(var(--game-board-height) * var(--game-cell-size));
 
     background-repeat: no-repeat;
+
+    /* smoother hover :D */
+    transition: transform 50ms ease-in-out;
+}
+
+.cell:hover {
+    outline: 1.5px solid #81dff2;
+    transform: scale(1.03);
+    transition: transform 50ms ease-in-out;
 }
 
 .cell.selected {
     outline: 3px solid #81dff2;
-    z-index: 1;
+}
+
+.cell.selected:hover {
+    transition: transform 50ms ease-in-out;
 }

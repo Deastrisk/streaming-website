@@ -110,7 +110,6 @@
             let temp = 0;
             for (let i = 0; i < boardSize - 1; i++) {
                 rand = Math.floor(Math.random() * (boardSize - 1 - i)) + i;
-
                 swap(pieceList, rand, i);
             }
 
@@ -126,6 +125,7 @@
                 let y = getYLoc(i);
                 cell.classList = 'cell';
                 cell.setAttribute('style', `--data-correct-order: ${i}; --data-correct-x: ${x}; --data-correct-y: ${y};`);
+                cell.setAttribute('data-correct-order', i);
                 board.appendChild(cell);
                 addCellClickDetection();
             }
@@ -135,40 +135,85 @@
         function addCellClickDetection() {
             const cells = document.getElementsByClassName('cell');
             for (let i = 0; i < cells.length; i++) {
-                document.getElementsByClassName('cell')[i].addEventListener('click', () => {
+                document.getElementsByClassName('cell')[i].addEventListener('mousedown', (event) => {
                     // if pieces is clicked first
                     const loc = cells[i].getAttribute('data-correct-order');
                     handleFirstClick(loc);
+                    handleSecondClick(loc);
                 });
             }
         }
 
         // handle first clicks
         function handleFirstClick(loc) {
-            // breaks if click count is invalid
-            // changes clicked location if click count is 1
-            if (clickCount != 0 && clickCount != 1) {
+            // stops if isn't first click
+            if (clickCount != 0) {
                 return 1;
             }
+            
+            // select piece
+            console.log(clickCount);
+            selectPiece(loc);
+            return 0;
+            
+            return -1;
+        }
 
+        function selectPiece(loc) {
             cell = document.querySelector(`[data-correct-order="${loc}"]`);
             clickCount++;
             clickData.loc = loc;
             clickData.x = getXLoc(loc);
             clickData.y = getYLoc(loc);
-            console.log("loc =", loc);
-            console.log(document.querySelector(`[data-correct-order="${loc}"]`));
+
+            // adds styling to the selected piece
             document.querySelector(`[data-correct-order="${loc}"]`).classList.add('selected');
         }
 
-        function handleSecondClick(loc, x, y) {
+        function handleSecondClick(loc) {
+            const x = getXLoc(loc);
+            const y = getYLoc(loc);
+
             // breaks if clicks clicked isn't 1
             if (clickCount != 1) {
+                return -3;
+            }
+
+            // changes selected piece
+            if (!isAdjacent(loc, clickData.loc)) {
+                resetClickData();
+                selectPiece(loc);
+
                 return 1;
             }
 
-            // check if second clicked cell is adjacent
-            // if ()
+            // swaps first piece and second piece
+            const piece1 = document.querySelector(`[data-correct-order=${loc}]`);
+            const piece2 = document.querySelector(`[data-correct-order=${clickData.loc}]`);
+            swapPiece(piece1, piece2);
+            resetClickData();
+            return 0;
+        }
+
+        function isAdjacent(x, y) {
+            if ((
+                    (x === clickData.x - 1 && y === clickData.y) ||
+                    (x === clickData.x + 1 && y === clickData.y) || 
+                    (y === clickData.y - 1 && x === clickData.x) ||
+                    (y === clickData.y + 1 && x === clickData.x)
+                )
+            ) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        function swapPiece(piece1, piece2) {
+            const temp = document.createElement('div');
+            piece1.replaceWith(temp);
+            piece2.replaceWith(piece1);
+            temp.replaceWith(piece2);
         }
 
         function resetClickData() {
@@ -177,6 +222,12 @@
                 x: -1,
                 y: -1,
             };
+            clickCount = 0;
+
+            const selecteds = getElementsByClassName('selected');
+            for (let selected of selecteds) {
+                document.getElementsByClassName('selected').classList.remove('selected');
+            }
         }
 
         function removeCells() {
