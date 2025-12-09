@@ -65,8 +65,9 @@
 
     <script>
         let board = document.getElementById('game-board');
-        const boardSize = 25;
         const boardWidth = 5;
+        const boardHeight = 8;
+        const boardSize = boardWidth * boardHeight;
         let pieceList = [];
         let clickCount = 0;
         let clickData = {
@@ -98,22 +99,19 @@
             elem.style.display = type;
         }
 
-        // randomizes pieces
+        // places randomized pieces
         gameStartButton.addEventListener('click', () => {
-            const pieceCount = 25
-            for (let i = 0; i < pieceCount; i++) {
+            for (let i = 0; i < boardSize; i++) {
                 pieceList.push(i);
             }
 
+            // randomizes pieces
             let rand = 0;
             let temp = 0;
             for (let i = 0; i < pieceCount - 1; i++) {
                 rand = Math.floor(Math.random() * (pieceCount - 1 - i)) + i;
 
                 swap(pieceList, rand, i);
-                // temp = pieceList[rand];
-                // pieceList[rand] = pieceList[i];
-                // pieceList[i] = temp;
             }
 
             generateCells();
@@ -127,9 +125,9 @@
                 let x = getXLoc(i);
                 let y = getYLoc(i);
                 cell.classList = 'cell';
-                cell.setAttribute('data-correct-order', `${i}`);
-                cell.setAttribute('data-correct-x', `${x}`);
-                cell.setAttribute('data-correct-y', `${y}`);
+                // cell.setAttribute('style', ``);
+                cell.setAttribute('style', `--data-correct-order: ${i}; --data-correct-x: ${x}; --data-correct-y: ${y};`);
+                // cell.setAttribute('style', ``);
                 board.appendChild(cell);
                 addCellClickDetection();
             }

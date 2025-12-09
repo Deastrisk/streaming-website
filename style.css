@@ -330,6 +330,7 @@ button {
 }
 
 /* game section */
+
 #game {
     display: none;
     background-color: #343a40; 
@@ -338,9 +339,12 @@ button {
 }
 
 :root {
-    --game-cell-size: 50px;
     --game-board-width: 5;
-    --game-cell-gap: 2px
+    --game-board-height: 8;
+    --game-cell-size: 50px;
+    --game-cell-gap: 2px;
+    --cell-image-width: calc(100% / var(--game-board-width));
+    --visible-img-topmost-y: calc(100% - var(--game-cell-size) * var(--game-board-height));
 }
 
 #game-board {
@@ -348,16 +352,27 @@ button {
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: var(--game-cell-gap);
-    max-height: calc((var(--game-cell-size) + var(--game-cell-gap)) * var(--game-board-width));
-    max-width: calc((var(--game-cell-size) + var(--game-cell-gap)) * var(--game-board-width));
     flex-wrap: wrap;
+    gap: var(--game-cell-gap);
+    max-width: calc(var(--game-cell-size) * var(--game-board-width) + var(--game-cell-gap) * (var(--game-board-width) - 1));
+    max-height: calc(var(--game-cell-size) * var(--game-board-height) + var(--game-cell-gap) * (var(--game-board-height) - 1));
 }
 
 .cell {
     min-height: var(--game-cell-size);
     min-width: var(--game-cell-size);
-    background: url("https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg") center/cover no-repeat;   
+    /* background: url("https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg") center/cover no-repeat;  */
+    background-image: url("https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg");
+
+    background-position:
+        calc(var(--game-cell-size) * var(--data-correct-x) * -1) 
+        calc(var(--game-cell-size) * var(--data-correct-y) * -1);
+
+    background-size: 
+        calc(var(--game-board-width) * var(--game-cell-size)) 
+        calc(var(--game-board-height) * var(--game-cell-size));
+
+    background-repeat: no-repeat;
 }
 
 .cell.selected {
