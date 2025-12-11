@@ -119,6 +119,7 @@
         // generate cells
         function generateCells() {
             // queries through piece list
+            let order = 0;
             for (let i of pieceList) {
                 const cell = document.createElement('button');
                 let x = getXLoc(i);
@@ -126,9 +127,17 @@
                 cell.classList = 'cell';
                 cell.setAttribute('style', `--data-correct-order: ${i}; --data-correct-x: ${x}; --data-correct-y: ${y};`);
                 cell.setAttribute('data-correct-order', i);
+                cell.setAttribute('current-loc', order);
+                order++;
                 board.appendChild(cell);
-                addCellClickDetection();
             }
+            addCellClickDetection();
+        }
+
+        let i = 0;
+        function test() {
+            console.log(i);
+            i++;
         }
 
         // adds click event listener to pieces
@@ -137,20 +146,19 @@
             for (let i = 0; i < cells.length; i++) {
                 document.getElementsByClassName('cell')[i].addEventListener('mousedown', (event) => {
                     // if pieces is clicked first
-                    const loc = cells[i].getAttribute('data-correct-order');
-                    handleFirstClick(loc);
-                    handleSecondClick(loc);
+                    const loc = cells[i].getAttribute('current-loc');
+                    if (clickCount === 0) {
+                        handleFirstClick(loc);
+                    } else if (clickCount === 1) {
+                        handleSecondClick(loc);
+                    }
+                    // test();
                 });
             }
         }
 
         // handle first clicks
         function handleFirstClick(loc) {
-            // stops if isn't first click
-            if (clickCount != 0) {
-                return 1;
-            }
-            
             // select piece
             console.log(clickCount);
             selectPiece(loc);
@@ -160,27 +168,25 @@
         }
 
         function selectPiece(loc) {
-            cell = document.querySelector(`[data-correct-order="${loc}"]`);
+            console.log(loc);
+            cell = document.querySelector(`[current-loc="${loc}"]`);
             clickCount++;
             clickData.loc = loc;
             clickData.x = getXLoc(loc);
             clickData.y = getYLoc(loc);
 
             // adds styling to the selected piece
-            document.querySelector(`[data-correct-order="${loc}"]`).classList.add('selected');
+            console.log(`${document.querySelector(`[current-loc="${loc}"]`)}, ${loc}, ${getXLoc(loc)}, ${getYLoc(loc)}`);
+            document.querySelector(`[current-loc="${loc}"]`).classList.add('selected');
         }
 
         function handleSecondClick(loc) {
             const x = getXLoc(loc);
             const y = getYLoc(loc);
 
-            // breaks if clicks clicked isn't 1
-            if (clickCount != 1) {
-                return -3;
-            }
-
             // changes selected piece
-            if (!isAdjacent(loc, clickData.loc)) {
+            if (!isAdjacent(x, x)) {
+                console.log(`isn't adjacent, (${x}:${clickData.x}), (${y}:${clickData.y})`);
                 resetClickData();
                 selectPiece(loc);
 
@@ -188,8 +194,9 @@
             }
 
             // swaps first piece and second piece
-            const piece1 = document.querySelector(`[data-correct-order=${loc}]`);
-            const piece2 = document.querySelector(`[data-correct-order=${clickData.loc}]`);
+            console.log(`is adjacent, x(${x}:${clickData.x}), y(${y}:${clickData.y})`);
+            const piece1 = document.querySelector(`[current-order='${loc}']`);
+            const piece2 = document.querySelector(`[current-order='${clickData.loc}']`);
             swapPiece(piece1, piece2);
             resetClickData();
             return 0;
@@ -197,10 +204,10 @@
 
         function isAdjacent(x, y) {
             if ((
-                    (x === clickData.x - 1 && y === clickData.y) ||
-                    (x === clickData.x + 1 && y === clickData.y) || 
-                    (y === clickData.y - 1 && x === clickData.x) ||
-                    (y === clickData.y + 1 && x === clickData.x)
+                    (x == clickData.x - 1 && y == clickData.y) ||
+                    (x == clickData.x + 1 && y == clickData.y) || 
+                    (y == clickData.y - 1 && x == clickData.x) ||
+                    (y == clickData.y + 1 && x == clickData.x)
                 )
             ) {
                 return true;
@@ -210,10 +217,17 @@
         }
 
         function swapPiece(piece1, piece2) {
+            console.log(piece1 instanceof HTMLElement);
+            const loc1 = piece1.getAttribute('current-loc');
+            const loc2 = piece2.getAttribute('current-loc');
+
             const temp = document.createElement('div');
             piece1.replaceWith(temp);
             piece2.replaceWith(piece1);
             temp.replaceWith(piece2);
+
+            piece1.setAttribute('current-loc', loc2);
+            piece2.setAttribute('current-loc', loc1);
         }
 
         function resetClickData() {
@@ -240,11 +254,11 @@
         }
 
         function getXLoc(loc) {
-            return loc % boardWidth;
+            return Number(loc) % boardWidth;
         }
 
         function getYLoc(loc) {
-            return Math.floor(loc / boardWidth);
+            return Math.floor(Number(loc) / boardWidth);
         }
 
         // swap 2 numbers in an array
