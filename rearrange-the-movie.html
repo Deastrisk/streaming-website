@@ -10,7 +10,8 @@
 </head>
 
 <body>
-    <!-- tiap page hrs ada header, main, dan footer :') -->
+    <!-- tiap page hrs ada header... main, dan footer (gk ada footer :" )
+    gpp kan headernya gini? T_T -->
     <header id="game-menu" class="game-page">
         <div class="rim">
             <h1 class="game-menu-title">
@@ -33,14 +34,20 @@
 
             <div id="info">
                 <h2 class="info-title">Information</h2>
-                <p class="info-name">Amadeus Marcio Sutanto</p>
-                <p class="info-nrp">225117150</p>
+                <p class="info-name"><b>Nama</b>: Amadeus Marcio Sutanto</p>
+                <p class="info-nrp"><b>NRP</b>: 225117150</p>
                 <p class="info-game-name">Rearrange the Movie</p>
                 <p class="info-desc">A game where you are presented with a stack of puzzle pieces to solve. Place those
                     pieces in the given empty space. Try to order those pieces as correctly as possible. The puzzle,
                     when correctly placed, will form the image of a movie poster.</p>
-                <p class="info-keybinds">Click on the movie poster piece and drag to its correct place. Press done to
-                    submit and check correctness.</p>
+                <div class="info-keybinds">
+                    <ol>
+                        <li>click on a piece to select</li>
+                        <li>select the adjacent piece to swap the piece</li>
+                        <li>click on the same piece to deselect</li>
+                        <li>you win when the poster is correctly ordered</li>
+                    </ol>
+                </div>
                 <p class="info-warning">Reloading removes all progress!</p>
                 <p class="info-have-fun">Have Fun!</p>
                 <p class="info-comment">Susah juga buat estetik tanpa bootstrap...</p>
@@ -58,7 +65,7 @@
             </h2>
 
             <div class="game-buttons">
-                <button class="game-section-exit" type="button"
+                <button class="game-section-exit button" type="button"
                     onclick="changeDisplay('game-menu', 'flex'); changeDisplay('game', 'none'); removeCells();">
                     EXIT
                 </button>
