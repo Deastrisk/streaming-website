@@ -13,7 +13,11 @@
     <!-- tiap page hrs ada header, main, dan footer :') -->
     <header id="game-menu" class="game-page">
         <div class="rim">
-            <h1 class="game-menu-title">Rearrange the Movie</h1>
+            <h1 class="game-menu-title">
+                <span>R</span><span>e</span><span>a</span><span>r</span><span>r</span><span>a</span><span>n</span><span>g</span><span>e</span> 
+                <span>t</span><span>h</span><span>e</span>
+                <span>M</span><span>o</span><span>v</span><span>i</span><span>e</span>
+            </h1>
             <button type="button" class="play-button button"
                 onclick="changeDisplay('game-menu', 'none'); changeDisplay('game', 'flex');">
                 START
@@ -40,7 +44,7 @@
                 <p class="info-warning">Reloading removes all progress!</p>
                 <p class="info-have-fun">Have Fun!</p>
                 <p class="info-comment">Susah juga buat estetik tanpa bootstrap...</p>
-                <button class="info-exit" onclick="changeDisplay('info', 'none')">
+                <button class="info-exit button" onclick="changeDisplay('info', 'none')">
                     Exit
                 </button>
             </div>
@@ -49,17 +53,38 @@
 
     <section id="game" class="game-page">
         <div class="rim">
-            <h2 class="game-title">Rearrange the Movie</h2>
+            <h2 class="game-title">
+                Rearrange the Movie
+            </h2>
+
+            <div class="game-buttons">
+                <button class="game-section-exit" type="button"
+                    onclick="changeDisplay('game-menu', 'flex'); changeDisplay('game', 'none'); removeCells();">
+                    EXIT
+                </button>
+            </div>
 
             <!-- board -->
             <div id="game-board">
                 <!-- to be filled with JavaScript -->
             </div>
 
-            <button class="game-section-exit" type="button"
-                onclick="changeDisplay('game-menu', 'flex'); changeDisplay('game', 'none'); removeCells();">
-                EXIT
-            </button>
+            <div id="win-screen">
+                <p class="win-text">
+                    YOU WON! ٩(ˊᗜˋ*)و
+                </p>
+
+                <button class="button menu-button" 
+                    onclick="
+                        changeDisplay('game', 'none'); 
+                        changeDisplay('game-menu', 'flex');
+                        changeDisplay('win-screen', 'none')">
+                    GAME MENU
+                </button>
+                <a href="landing.html" class="button exit-button">
+                    EXIT GAME
+                </a>
+            </div>
         </div>
     </section>
 
@@ -134,25 +159,18 @@
             addCellClickDetection();
         }
 
-        let i = 0;
-        function test() {
-            console.log(i);
-            i++;
-        }
-
         // adds click event listener to pieces
         function addCellClickDetection() {
             const cells = document.getElementsByClassName('cell');
             for (let i = 0; i < cells.length; i++) {
                 document.getElementsByClassName('cell')[i].addEventListener('mousedown', (event) => {
                     // if pieces is clicked first
-                    const loc = cells[i].getAttribute('current-loc');
+                    const loc = event.currentTarget.getAttribute('current-loc');
                     if (clickCount === 0) {
                         handleFirstClick(loc);
                     } else if (clickCount === 1) {
                         handleSecondClick(loc);
                     }
-                    // test();
                 });
             }
         }
@@ -160,7 +178,6 @@
         // handle first clicks
         function handleFirstClick(loc) {
             // select piece
-            console.log(clickCount);
             selectPiece(loc);
             return 0;
             
@@ -168,7 +185,6 @@
         }
 
         function selectPiece(loc) {
-            console.log(loc);
             cell = document.querySelector(`[current-loc="${loc}"]`);
             clickCount++;
             clickData.loc = loc;
@@ -176,7 +192,6 @@
             clickData.y = getYLoc(loc);
 
             // adds styling to the selected piece
-            console.log(`${document.querySelector(`[current-loc="${loc}"]`)}, ${loc}, ${getXLoc(loc)}, ${getYLoc(loc)}`);
             document.querySelector(`[current-loc="${loc}"]`).classList.add('selected');
         }
 
@@ -184,9 +199,14 @@
             const x = getXLoc(loc);
             const y = getYLoc(loc);
 
+            // disables selection if clicks on the same piece
+            if (loc === clickData.loc) {
+                resetClickData();
+                return 2;
+            }
+
             // changes selected piece
-            if (!isAdjacent(x, x)) {
-                console.log(`isn't adjacent, (${x}:${clickData.x}), (${y}:${clickData.y})`);
+            if (!isAdjacent(x, y)) {
                 resetClickData();
                 selectPiece(loc);
 
@@ -194,20 +214,45 @@
             }
 
             // swaps first piece and second piece
-            console.log(`is adjacent, x(${x}:${clickData.x}), y(${y}:${clickData.y})`);
-            const piece1 = document.querySelector(`[current-order='${loc}']`);
-            const piece2 = document.querySelector(`[current-order='${clickData.loc}']`);
+            const piece1 = document.querySelector(`[current-loc='${loc}']`);
+            const piece2 = document.querySelector(`[current-loc='${clickData.loc}']`);
+            clickData.loc = loc;
+            clickData.x = getXLoc(loc);
+            clickData.y = getYLoc(loc);
             swapPiece(piece1, piece2);
-            resetClickData();
+
+            if (checkWin()) {
+                endGame('win');
+            }
             return 0;
+        }
+
+        function checkWin() {
+            const pieces = document.getElementsByClassName('cell');
+            for (let piece of pieces) {
+                if (piece.getAttribute('current-loc') !== piece.getAttribute('data-correct-order')) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function endGame(type) {
+            if (type === 'win') {
+                gameWin();
+            }
+        }
+
+        function gameWin() {
+            changeDisplay('win-screen', 'grid');
         }
 
         function isAdjacent(x, y) {
             if ((
-                    (x == clickData.x - 1 && y == clickData.y) ||
-                    (x == clickData.x + 1 && y == clickData.y) || 
-                    (y == clickData.y - 1 && x == clickData.x) ||
-                    (y == clickData.y + 1 && x == clickData.x)
+                    (x === clickData.x - 1 && y === clickData.y) ||
+                    (x === clickData.x + 1 && y === clickData.y) || 
+                    (y === clickData.y - 1 && x === clickData.x) ||
+                    (y === clickData.y + 1 && x === clickData.x)
                 )
             ) {
                 return true;
@@ -217,7 +262,6 @@
         }
 
         function swapPiece(piece1, piece2) {
-            console.log(piece1 instanceof HTMLElement);
             const loc1 = piece1.getAttribute('current-loc');
             const loc2 = piece2.getAttribute('current-loc');
 
@@ -240,7 +284,7 @@
 
             const selecteds = document.getElementsByClassName('selected');
             for (let i = 0; i < selecteds.length; i++) {
-                document.getElementsByClassName('selected')[i].classList.remove('selected');
+                selecteds[i].classList.remove('selected');
             }
         }
 
@@ -250,7 +294,6 @@
 
             // clears piece list array
             pieceList = [];
-            // console.log(board);
         }
 
         function getXLoc(loc) {
