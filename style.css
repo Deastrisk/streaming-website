@@ -16,6 +16,8 @@
     background-color: #212529;
     padding: 0.5rem 1rem 0.5rem 1rem;
     position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .navbar * {
@@ -107,58 +109,89 @@
         "trailer trailer trailer trailer" auto
         "poster info info info" auto
         "poster summary summary summary" auto
-        "rating summary summary summary" auto
+        "rating summary summary summary" minmax(auto, 1fr)
         "genres genres genres genres" auto
         / 1fr 1fr 1fr 1fr;
-    background-image: url("https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg");
-    background-size: cover;
-    background-repeat: no-repeat;
     margin: 0;
     color: white;
+    position: relative;
+    overflow: hidden;
 }
 
-#movie-details > * {
-    background-color: rgba(86, 86, 88, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+#movie-details::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    bottom: -20px;
+    right: -20px;
+    left: -20px;
+    background-color: rgba(86, 86, 88, 0.5);
+    background-image: 
+        linear-gradient(rgba(62, 61, 61, 0.8), rgba(62, 61, 61, 0.8)),
+        url("https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(5px);
+    z-index: -1;
 }
 
 .movie-trailer {
     grid-area: trailer;
     position: relative;
+    padding: 10px 10px;
 }
 
 .movie-trailer iframe {
     width: 100%;
     aspect-ratio: 16 / 9;
+    border-radius: 5px;
 }
 
 .movie-trailer p {
     position: absolute;
-    bottom: 1rem;
-    left: 1rem;
+    bottom: 30px;
+    left: 40px;
+    font-size: clamp(1rem, 2vw, 2rem);
     color: white;
     z-index: 1;
 }
 
 .movie-poster {
     grid-area: poster;
+    padding: 0 10px;
 }
 
 .movie-poster img {
     /* display: none; */
     max-width: 100%;
+    border-radius: 5px;
 }
 
 .movie-info {
     grid-area: info;
-    display: grid;
-    background-color: rgba(33, 37, 41, 0.5);
-    flex: 1 0 100%;
+    padding: 0 0 15px;
+}
+
+.movie-info h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
 }
 
 .movie-summary {
     grid-area: summary;
+    padding: 0 max(5px, 2%) 0 0;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.movie-summary h3 {
+    text-decoration: underline;
+    padding-bottom: 5px;
+    font-size: min(1.3em, 1.5rem);
+}
+
+.movie-summary p {
+    font-size: min(.9em, 1rem);
 }
 
 .movie-genres {
@@ -168,7 +201,7 @@
 .movie-genres ul {
     display: flex;
     flex-direction: row;
-    gap: 15px;
+    gap: 10px;
     overflow-x: auto;
     margin: 10px 17px;
     scroll-snap-type: x mandatory;
@@ -185,10 +218,39 @@
     border-radius: 100rem;
     list-style-type: none;
     scroll-snap-align: start;
+    font-size: min(.9em, 1rem);
 }
 
 .movie-rating {
     grid-area: rating;
+    padding-left: .5rem;
+    font-size: min(4vw, 1rem);
+}
+
+.movie-rating::first-letter {
+    color: gold;
+    font-size: 1.5em;
+    align-self: center;
+}
+
+.movie-rating span {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* watch movie section */
+#watch-movie h2 {
+    text-align: center;
+}
+
+.movie {
+    display: grid;
+    place-items: center;
+}
+
+.movie iframe {
+    width: clamp(90%, 160px + 50%, 100%);
+    aspect-ratio: 16 / 9;
 }
 
 @media screen and (min-width: 768px) {
@@ -224,7 +286,27 @@
             "trailer trailer trailer trailer trailer trailer poster poster poster" auto
             "rating rating summary summary summary summary summary summary summary" auto
             "genres genres summary summary summary summary summary summary summary" auto
-            / 1fr 1fr 1fr 1fr 1fr auto auto 0.9fr 1fr;
+            / 1fr 1fr 1fr 1fr 1fr auto auto 0.922fr 1fr;
+    }
+
+    .movie-trailer {
+        padding: 10px 5px 10px 20px;
+    }
+
+    .movie-poster {
+        padding: 10px 5px 10px;
+    }
+
+    .movie-info {
+        padding: 30px 10px 0 30px; 
+    }
+
+    .movie-summary {
+        padding-left: clamp(0, 1.5vw, 30px);
+    }
+
+    .movie-rating {
+        padding-left: 20px;
     }
 }
 
