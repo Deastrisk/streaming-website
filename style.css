@@ -104,7 +104,7 @@
 #movie-details {
     display: grid;
     grid-template: 
-        "trailer trailer trailer trailer" max-content
+        "trailer trailer trailer trailer" auto
         "poster info info info" auto
         "poster summary summary summary" auto
         "rating . . ." auto
@@ -162,6 +162,7 @@
 }
 
 @media screen and (min-width: 768px) {
+    /* navbar */
     .navbar {
         padding: 1.5rem 3rem 1rem 3rem;
         grid-template: 
@@ -184,6 +185,16 @@
 
     .navbar-pages {
         display: block;
+    }
+
+    /* movie details section */
+    #movie-details {
+        grid-template: 
+            "trailer trailer trailer trailer trailer trailer poster poster poster" auto
+            "rating rating summary summary summary summary summary summary summary" auto
+            "info info summary summary summary summary summary summary summary" auto
+            "genres genres genres genres genres genres genres genres genres" auto
+            / 1fr 1fr 1fr 1fr 1fr auto auto 0.9fr 1fr;
     }
 }
 
