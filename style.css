@@ -157,6 +157,24 @@
     grid-area: genres;
 }
 
+.movie-genres ul {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    overflow-x: auto;
+    margin: 10px 17px;
+    scroll-snap-type: x mandatory;
+}
+
+.movie-genres li {
+    padding: 10px 14px;
+    text-wrap: nowrap;
+    border: 1px solid #454545;
+    border-radius: 100rem;
+    list-style-type: none;
+    scroll-snap-align: start;
+}
+
 .movie-rating {
     grid-area: rating;
 }
@@ -190,10 +208,10 @@
     /* movie details section */
     #movie-details {
         grid-template: 
+            "info info info info info info info info info" auto
             "trailer trailer trailer trailer trailer trailer poster poster poster" auto
             "rating rating summary summary summary summary summary summary summary" auto
-            "info info summary summary summary summary summary summary summary" auto
-            "genres genres genres genres genres genres genres genres genres" auto
+            "genres genres summary summary summary summary summary summary summary" auto
             / 1fr 1fr 1fr 1fr 1fr auto auto 0.9fr 1fr;
     }
 }
