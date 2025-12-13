@@ -284,6 +284,8 @@ footer {
         "footer-hr" auto
         "copyright" auto
         / 100vw;
+    background-color: black;
+    color: white;
 }
 
 .contacts {
