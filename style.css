@@ -224,7 +224,7 @@
 .movie-rating {
     grid-area: rating;
     padding-left: .5rem;
-    font-size: min(4vw, 1rem);
+    font-size: clamp(0.75rem, 4vw, 1rem);
 }
 
 .movie-rating::first-letter {
@@ -259,6 +259,55 @@
     aspect-ratio: 16 / 9;
     padding-bottom: 30px;
 }
+
+
+/* footer section */
+footer {
+    display: grid;
+    grid-template: 
+        "";    
+}
+
+@media screen and (max-width: 350px) {
+    #movie-details {
+        grid-template: 
+            "info" auto
+            "rating" auto
+            "poster" auto
+            "trailer" auto
+            "summary" max-content
+            "genres" auto
+            / 100vw;
+
+        overflow: hidden;
+    }
+
+    .movie-poster {
+        display: grid;
+        place-items: center;
+    }
+    
+    .movie-poster img {
+        width: min(100vw - 10px, 170px);
+    }
+
+    .movie-trailer iframe {
+        width: calc(100vw - 18px);
+    }
+
+    .movie-trailer p {
+        display: none;
+    }
+
+    .movie-rating {
+        padding: 0px 7px;
+    }
+
+    .movie-info {
+        padding: 5px 7px 3px 7px;
+    }
+}
+
 
 @media screen and (min-width: 768px) {
     /* navbar */
@@ -318,7 +367,7 @@
     }
 
     /* footer */
-    
+
 }
 
 
