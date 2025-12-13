@@ -257,7 +257,20 @@
 .movie iframe {
     width: clamp(90%, 160px + 50%, 96%);
     aspect-ratio: 16 / 9;
-    padding-bottom: 30px;
+    padding: 10px 0;
+}
+
+.movie-reactions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 70px);
+    place-items: center;
+    place-content: center;
+    width: 100%;
+}
+
+.movie-reactions button {
+    color: white;
 }
 
 
@@ -265,7 +278,32 @@
 footer {
     display: grid;
     grid-template: 
-        "";    
+        "contacts" auto
+        "legal" auto
+        "socials" auto
+        "footer-hr" auto
+        "copyright" auto
+        / 100vw;
+}
+
+.contacts {
+    grid-area: contacts;
+}
+
+.legal {
+    grid-area: legal;
+}
+
+.socials {
+    grid-area: socials;
+}
+
+footer hr {
+    grid-area: footer-hr;
+}
+
+.copyright {
+    grid-area: copyright;
 }
 
 @media screen and (max-width: 350px) {
@@ -306,6 +344,10 @@ footer {
     .movie-info {
         padding: 5px 7px 3px 7px;
     }
+
+    .movie-summary {
+        padding: 0 7px;
+    }
 }
 
 
@@ -342,7 +384,7 @@ footer {
             "trailer trailer trailer trailer trailer trailer poster poster poster" auto
             "rating rating summary summary summary summary summary summary summary" auto
             "genres genres summary summary summary summary summary summary summary" auto
-            / 1fr 1fr 1fr 1fr 1fr auto auto 0.922fr 1fr;
+            / 1fr 1fr 1fr 1fr 1fr auto auto 0.902fr 1fr;
     }
 
     .movie-trailer {
@@ -366,8 +408,15 @@ footer {
         padding-left: 20px;
     }
 
-    /* footer */
-
+    /* footer section */
+    footer {
+        display: grid;
+        grid-template: 
+            "contacts legal socials" auto
+            "footer-hr footer-hr footer-hr" auto
+            "copyright copyright copyright" auto
+            / 1fr 1fr 1fr;
+    }
 }
 
 

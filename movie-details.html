@@ -14,23 +14,23 @@
     <header class="navbar">
         <a href="landing.html" class="navbar-logo">
             <img src="images/notflix.png" alt="Notflix logo" class="notflix-logo">
-        </a>    
+        </a>
 
         <!-- hidden when minwidth: 768px -->
         <button type="button" class="hamburger-button">
             ☰
         </button>
-    
+
         <!-- shown when min-width: 768px or dropdown is on -->
         <div class="navbar-pages">
             <a href="landing.html" class="nav-item">Home</a>
             <a href="movie-details.html" class="nav-item active">Movies</a>
             <a href="rearrange-the-movie.html" class="nav-item">Game</a>
         </div>
-    
+
         <div class="navbar-search">
             <form class="search-form">
-                <input class="search-bar" type="search" placeholder="Search Movies" aria-label="Search"/>
+                <input class="search-bar" type="search" placeholder="Search Movies" aria-label="Search" />
                 <button class="search-button" type="submit">Search</button>
             </form>
         </div>
@@ -42,9 +42,10 @@
             <p>Interstellar trailer</p>
             <iframe src="https://youtube.com/embed/zSWdZVtXT7E&si=BykVZtn7UXtxvj6c" frameborder="0"></iframe>
         </div>
-        
+
         <div class="movie-poster">
-            <img src="https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="interstellar poster">
+            <img src="https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                alt="interstellar poster">
         </div>
 
         <div class="movie-info">
@@ -57,7 +58,8 @@
                 Summary
             </h3>
             <p>
-                When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft, along with a team of researchers, to find a new planet for humans.
+                When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to
+                pilot a spacecraft, along with a team of researchers, to find a new planet for humans.
             </p>
         </div>
 
@@ -84,12 +86,26 @@
         <h2>Watch Movie</h2>
         <div class="movie">
             <!-- anggep ini film nya :)  -->
-            <iframe src="https://www.youtube.com/embed/xvFZjo5PgG0?si=wV_9AFtclhIHVWF-" frameborder="0"></iframe>
+            <iframe src="https://www.youtube.com/embed/xvFZjo5PgG0?si=wV_9AFtclhIHVWF-" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
         </div>
 
-        <div class="movie-buttons">
-            <button class="like">
-                <i class="fa-regular fa-thumbs-up"></i>
+        <div class="movie-reactions">
+            <button class="like-dislike">
+                <i class="fa-regular fa-thumbs-up" onclick="
+                    toggleFa('fa-thumbs-up'); 
+                    changeFa('fa-thumbs-down', 'fa-solid', 'fa-regular')"></i>
+                ・
+                <i class="fa-regular fa-thumbs-down" onclick="
+                    toggleFa('fa-thumbs-down');
+                    changeFa('fa-thumbs-up', 'fa-solid', 'fa-regular');"></i>
+            </button>
+            <button class="share">
+                <i class="fa-solid fa-share"></i>
+            </button>
+            <button class="bookmark">
+                <i class="fa-regular fa-bookmark" onclick="toggleFa('fa-bookmark')"></i>
             </button>
         </div>
     </section>
@@ -97,27 +113,27 @@
     <footer>
         <div class="contacts">
             <h3>Contact Info</h3>
-            <a href="#">Jl. Notflix No. 123, Surabaya, Indoesia</a>
-            <a href="#">+62 012-3456-7890</a>
+            <a href="#">Jl. Notflix No. 123, Surabaya, Indonesia</a><br>
+            <a href="#">+62 012-3456-7890</a><br>
             <a href="#">haha@notflix.com</a>
         </div>
         <div class="legal">
             <h3>Legal Links</h3>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Disclaimer</a>
+            <a href="#">Privacy Policy</a><br>
+            <a href="#">Terms of Service</a><br>
+            <a href="#">Disclaimer</a><br>
             <a href="#">Copyright Policy</a>
         </div>
         <div class="socials">
             <h3>Socials</h3>
-            <a href="#"><i class="fa-brands fa-facebook"></i>Facebook</a>
-            <a href="#"><i class="fa-brands fa-instagram"></i>Instagram</a>
-            <a href="#"><i class="fa-brands fa-x-twitter"></i>X</a>
-            <a href="#"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+            <a href="#"><i class="fa-brands fa-facebook"></i>Facebook</a><br>
+            <a href="#"><i class="fa-brands fa-instagram"></i>Instagram</a><br>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i>X</a><br>
+            <a href="#"><i class="fa-brands fa-linkedin"></i>LinkedIn</a><br>
             <a href="#"><i class="fa-brands fa-youtube"></i>Youtube</a>
         </div>
         <hr>
-        <div class="text-center footer-links">
+        <div class="copyright">
             &copy; 2025 Notflix. All rights reserved.
         </div>
     </footer>
@@ -125,6 +141,25 @@
     <footer>
 
     </footer>
+
+    <script>
+        function toggleFa(toggled) {
+            const button = document.getElementsByClassName(toggled)[0];
+            if (button.classList.contains('fa-solid')) {
+                button.classList.remove('fa-solid');
+                button.classList.add('fa-regular');
+            } else if (button.classList.contains('fa-regular')) {
+                button.classList.remove('fa-regular');
+                button.classList.add('fa-solid');
+            }
+        }
+
+        function changeFa(changed, pre, post) {
+            const button = document.getElementsByClassName(changed)[0];
+            button.classList.remove(pre);
+            button.classList.add(post);
+        }
+    </script>
 </body>
 
 </html>
