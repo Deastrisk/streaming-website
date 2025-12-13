@@ -5,6 +5,7 @@
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
+/* lama bgt pls nge copy navbarnya bootstrap ToT */
 .navbar {
     display: grid;
     grid-template: 
@@ -13,7 +14,6 @@
     justify-content: space-between;
     align-items: center;
     background-color: #212529;
-    backdrop-filter: blur(10px);
     padding: 0.5rem 1rem 0.5rem 1rem;
     position: sticky;
 }
@@ -107,12 +107,20 @@
         "trailer trailer trailer trailer" auto
         "poster info info info" auto
         "poster summary summary summary" auto
-        "rating . . ." auto
+        "rating summary summary summary" auto
         "genres genres genres genres" auto
         / 1fr 1fr 1fr 1fr;
-    background-color: #131517;
-    margin: auto;
-    color: rgb(200, 205, 207);
+    background-image: url("https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    margin: 0;
+    color: white;
+}
+
+#movie-details > * {
+    background-color: rgba(86, 86, 88, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 }
 
 .movie-trailer {
@@ -145,7 +153,7 @@
 .movie-info {
     grid-area: info;
     display: grid;
-    background-color: #212529;
+    background-color: rgba(33, 37, 41, 0.5);
     flex: 1 0 100%;
 }
 
@@ -166,10 +174,14 @@
     scroll-snap-type: x mandatory;
 }
 
+.movie-genres ul::-webkit-scrollbar {
+    display: none;
+}
+
 .movie-genres li {
     padding: 10px 14px;
     text-wrap: nowrap;
-    border: 1px solid #454545;
+    border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 100rem;
     list-style-type: none;
     scroll-snap-align: start;
