@@ -241,12 +241,13 @@
 /* watch movie section */
 #watch-movie {
     background-color: black;
+    padding: 10px 0;
 }
 
 #watch-movie h2 {
     text-align: center;
     color: white;
-    padding: 34px 7px 20px 7px;
+    padding: 20px 7px;
 }
 
 .movie {
@@ -263,14 +264,26 @@
 .movie-reactions {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 70px);
+    grid-auto-rows: max-content;
     place-items: center;
     place-content: center;
     width: 100%;
+    gap: 10px;
+    font-size: clamp(min(2vw, 1rem), .5rem + 1vw, 1rem);
 }
 
 .movie-reactions button {
     color: white;
+    border: #454545;
+    background-color: #343f4a;
+    border-radius: 1000px;
+    height: 100%;
+    padding: .2em 1em;
+    font-size: 1em;
+}
+
+.movie-reactions i {
+    font-size: 1em;
 }
 
 
@@ -285,7 +298,12 @@ footer {
         "copyright" auto
         / 100vw;
     background-color: black;
-    color: white;
+    color: #adb5bd;
+}
+
+footer a {
+    color: #adb5bd;
+    text-decoration: none;
 }
 
 .contacts {
@@ -302,13 +320,18 @@ footer {
 
 footer hr {
     grid-area: footer-hr;
+    width: 90%;
+    height: .5px;
+    color: #212529;
+    background-color: #212529;
+    border: none;
 }
 
 .copyright {
     grid-area: copyright;
 }
 
-@media screen and (max-width: 350px) {
+@media (max-width: 350px) {
     #movie-details {
         grid-template: 
             "info" auto
@@ -353,7 +376,7 @@ footer hr {
 }
 
 
-@media screen and (min-width: 768px) {
+@media (min-width: 768px) {
     /* navbar */
     .navbar {
         padding: 1.5rem 3rem 1rem 3rem;
@@ -409,7 +432,9 @@ footer hr {
     .movie-rating {
         padding-left: 20px;
     }
+}
 
+@media (min-width: 992px) {
     /* footer section */
     footer {
         display: grid;
@@ -418,6 +443,8 @@ footer hr {
             "footer-hr footer-hr footer-hr" auto
             "copyright copyright copyright" auto
             / 1fr 1fr 1fr;
+        align-content: center;
+        place-items: center;
     }
 }
 

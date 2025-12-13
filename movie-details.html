@@ -95,17 +95,25 @@
             <button class="like-dislike">
                 <i class="fa-regular fa-thumbs-up" onclick="
                     toggleFa('fa-thumbs-up'); 
-                    changeFa('fa-thumbs-down', 'fa-solid', 'fa-regular')"></i>
+                    changeFa('fa-thumbs-down', 'fa-solid', 'fa-regular')">
+                    <span>like</span>
+                </i>
                 ・
                 <i class="fa-regular fa-thumbs-down" onclick="
                     toggleFa('fa-thumbs-down');
-                    changeFa('fa-thumbs-up', 'fa-solid', 'fa-regular');"></i>
+                    changeFa('fa-thumbs-up', 'fa-solid', 'fa-regular');">
+                    <span>dislike</span>
+                </i>
             </button>
             <button class="share">
-                <i class="fa-solid fa-share"></i>
+                <i class="fa-solid fa-share">
+                    <span>share</span>
+                </i>
             </button>
             <button class="bookmark">
-                <i class="fa-regular fa-bookmark" onclick="toggleFa('fa-bookmark')"></i>
+                <i class="fa-regular fa-bookmark" onclick="toggleFa('fa-bookmark')">
+                    bookmark
+                </i>
             </button>
         </div>
     </section>
