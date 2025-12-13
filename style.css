@@ -239,9 +239,9 @@
 }
 
 /* watch movie section */
-/* #watch-movie {
-    /* background-color: black; */
-} */
+#watch-movie {
+    background-color: black;
+}
 
 #watch-movie h2 {
     text-align: center;
@@ -310,11 +310,15 @@
 
     .movie-summary {
         padding-left: clamp(0, 1.5vw, 30px);
+        min-height: 110px;
     }
 
     .movie-rating {
         padding-left: 20px;
     }
+
+    /* footer */
+    
 }
 
 
