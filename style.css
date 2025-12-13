@@ -239,8 +239,14 @@
 }
 
 /* watch movie section */
+/* #watch-movie {
+    /* background-color: black; */
+} */
+
 #watch-movie h2 {
     text-align: center;
+    color: white;
+    padding: 34px 7px 20px 7px;
 }
 
 .movie {
@@ -249,8 +255,9 @@
 }
 
 .movie iframe {
-    width: clamp(90%, 160px + 50%, 100%);
+    width: clamp(90%, 160px + 50%, 96%);
     aspect-ratio: 16 / 9;
+    padding-bottom: 30px;
 }
 
 @media screen and (min-width: 768px) {
