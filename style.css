@@ -104,6 +104,31 @@
     grid-area: search;
     justify-self: end;
     display: none;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.search-items {
+    display: none;
+    position: absolute;
+    background: linear-gradient(to bottom, #343a40, #212529);
+    border: 1.2px solid #454545;
+    border-radius: 0 0 5px 5px;
+    max-height: min(70dvh, 20rem);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    top: 40px;
+}
+
+.search-items > * {
+    display: block;
+    color: white;
+    font-size: 1rem;
+    padding: 4px 2px;
+    border: 1px 0 solid #454545;
 }
 
 .hamburger-button {
@@ -447,7 +472,7 @@ footer hr {
     
 
     .hamburger-button {
-        display: none;
+        display: none !important;
     }
 
     .navbar-search {
@@ -456,7 +481,7 @@ footer hr {
 
     .navbar-pages {
         display: flex;
-        flex-direction: row;
+        flex-direction: row !important;
     }
 
     /* movie details section */
