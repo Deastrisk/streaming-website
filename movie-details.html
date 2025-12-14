@@ -11,13 +11,13 @@
 </head>
 
 <body>
-    <header class="navbar">
+    <header class="navbar" id="navbar">
         <a href="landing.html" class="navbar-logo">
             <img src="images/notflix.png" alt="Notflix logo" class="notflix-logo">
         </a>
 
         <!-- hidden when minwidth: 768px -->
-        <button type="button" class="hamburger-button" onclick="toggleNavbar();">
+        <button type="button" class="hamburger-button" id="hamburger-button" onclick="toggleNavbar();">
             ☰
         </button>
 
@@ -30,7 +30,7 @@
 
         <div class="navbar-search">
             <form class="search-form">
-                <input class="search-bar" type="search" placeholder="Search Movies" aria-label="Search" />
+                <input class="search-bar" type="search" name="search" id="name" placeholder="Search Movies" aria-label="Search" />
                 <button class="search-button" type="submit">Search</button>
             </form>
         </div>
@@ -164,7 +164,27 @@
             button.classList.add(post);
         }
 
-        
+        function toggleNavbar() {
+            const navbar = document.getElementById('navbar');
+            const hamburger = document.getElementById('hamburger-button');
+            if (hamburger.classList.contains('active')) {
+                for (let elem of navbar.children) {
+                    if (elem.classList.contains('navbar-logo')) {
+                        continue;
+                    }
+
+                    elem.classList.remove('active');
+                }
+            } else {
+                for (let elem of navbar.children) {
+                    if (elem.classList.contains('navbar-logo')) {
+                        continue;
+                    }
+
+                    elem.classList.add('active');
+                }
+            }
+        }
     </script>
 </body>
 
