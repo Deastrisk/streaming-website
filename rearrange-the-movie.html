@@ -187,10 +187,9 @@
             // select piece
             selectPiece(loc);
             return 0;
-            
-            return -1;
         }
 
+        // nge select piece yg di klik
         function selectPiece(loc) {
             cell = document.querySelector(`[current-loc="${loc}"]`);
             clickCount++;
