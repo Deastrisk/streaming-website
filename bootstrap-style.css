@@ -24,6 +24,24 @@ akhire kopas dr movie details */
     top: 69px;
 }
 
+.search-items::-webkit-scrollbar {
+    width: 8px;
+}
+
+.search-items::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.search-items::-webkit-scrollbar-thumb {
+    background: rgba(var(--bs-light-rgb), 0.5);
+    border-radius: 10px;
+}
+
+.search-items::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--bs-light-rgb), 1);
+    border-radius: 10px;
+}
+
 .search-items > * {
     display: block;
     color: white;
@@ -33,6 +51,9 @@ akhire kopas dr movie details */
     text-decoration: none;
 }
 
+.search-items > *:hover {
+    color: gold;
+}
 
 /* landing page hero section */
 .hero-section {

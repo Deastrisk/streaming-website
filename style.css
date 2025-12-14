@@ -123,12 +123,34 @@
     top: 40px;
 }
 
+.search-items::-webkit-scrollbar {
+    width: 8px;
+}
+
+.search-items::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.search-items::-webkit-scrollbar-thumb {
+    background: rgba(#343f4a, 0.5);
+    border-radius: 10px;
+}
+
+.search-items::-webkit-scrollbar-thumb:hover {
+    background: rgba(#454545, 1);
+    border-radius: 10px;
+}
+
 .search-items > * {
     display: block;
     color: white;
     font-size: 1rem;
     padding: 4px 2px;
     border: 1px 0 solid #454545;
+}
+
+.search-items > *:hover {
+    color: gold;
 }
 
 .hamburger-button {
