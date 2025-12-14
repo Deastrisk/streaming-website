@@ -213,24 +213,33 @@ function search(id, outId) {
     const out = document.getElementById(outId);
     const movieShownMax = 15;
 
-    let searchedMovies = [];
+    // substr movie count
     let i = 0;
     for (let title of movieTitles) {
+        // the title isn't a substr of text (case-insensitive)
         if (!title.toLowerCase().includes(text.toLowerCase())) {
             continue;
         }
 
+        // creates link element for every title
         titleDiv = document.createElement('a');
+        // links the elem to movie-details page
+        // tpi movie details cmn ada interstellar :')
+        // gr2 capek 🙏
         titleDiv.setAttribute('href', 'movie-details.html');
         titleDiv.innerHTML = title;
         out.appendChild(titleDiv);
         i++;
+
+        // nge stop loop wkt jumlah movie lbh dari maks
         if (i == movieShownMax) break;
     }
 
+    // ngereturn jumlah movie yg muncul
     return i;
 }
 
+// cukup jelas lah ya
 function clearDiv(id) {
     document.getElementById(id).innerHTML = '';
 }
