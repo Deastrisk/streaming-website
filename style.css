@@ -113,7 +113,7 @@
     position: absolute;
     background: linear-gradient(to bottom, #343a40, #212529);
     border: 1.2px solid #454545;
-    border-radius: 0 0 5px 5px;
+    border-radius: 0 5px 5px 5px;
     max-height: min(70dvh, 20rem);
     overflow-y: auto;
     display: flex;
@@ -132,12 +132,12 @@
 }
 
 .search-items::-webkit-scrollbar-thumb {
-    background: rgba(#343f4a, 0.5);
+    background: rgba(248, 249, 250, 0.5);
     border-radius: 10px;
 }
 
 .search-items::-webkit-scrollbar-thumb:hover {
-    background: rgba(#454545, 1);
+    background: rgba(248, 249, 250, 1);
     border-radius: 10px;
 }
 
@@ -415,6 +415,7 @@ footer i {
 
 footer hr {
     grid-area: footer-hr;
+    place-self: center;
     width: 90%;
     height: .5px;
     color: #212529;

@@ -204,9 +204,12 @@ const movieTitles = [
     "12 Years a Slave",
     "Moonlight"
 ]
+// list film :D
 
 function search(id, outId) {
+    // text inputan user
     const text = document.getElementById(id).value;
+    // div movie titles e dimasukkin
     const out = document.getElementById(outId);
     const movieShownMax = 15;
 
