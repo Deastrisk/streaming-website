@@ -363,6 +363,10 @@
     display: none;
 }
 
+.like-dislike span {
+    display: inline;
+}
+
 
 /* footer section */
 footer {
@@ -474,6 +478,10 @@ footer hr {
 
     .movie-summary {
         padding: 0 7px;
+    }
+
+    span.dislike-count {
+        display: none;
     }
 }
 
