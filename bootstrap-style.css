@@ -5,6 +5,10 @@
 
 /* search bar males koding lg di bootstrap
 akhire kopas dr movie details */
+.navbar > form {
+    position: relative;
+}
+
 .search-items {
     display: none;
     position: absolute;
@@ -17,7 +21,7 @@ akhire kopas dr movie details */
     flex-direction: column;
     gap: 5px;
     padding: 8px;
-    top: 40px;
+    top: 69px;
 }
 
 .search-items > * {
@@ -26,7 +30,9 @@ akhire kopas dr movie details */
     font-size: 1rem;
     padding: 4px 2px;
     border: 1px 0 solid #454545;
+    text-decoration: none;
 }
+
 
 /* landing page hero section */
 .hero-section {

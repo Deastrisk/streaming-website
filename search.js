@@ -225,7 +225,7 @@ function search(id, outId) {
         if (i == movieShownMax) break;
     }
 
-    return;
+    return i;
 }
 
 function clearDiv(id) {
@@ -237,10 +237,10 @@ const searchItem = document.getElementById('search-items');
 searchItem.style.display = 'none';
 document.getElementById('search').addEventListener("input", (event) => {
     clearDiv('search-items');
-    if (searchBar.value == '') {
+    const movieCount = search('search', 'search-items');
+    if (searchBar.value === '' || movieCount === 0) {
         searchItem.style.display = 'none';
     } else {
         searchItem.style.display = 'flex';
     }
-    search('search', 'search-items');
 });
