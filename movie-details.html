@@ -10,14 +10,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
-<body class="bg-dark">
+<body>
     <header class="navbar">
         <a href="landing.html" class="navbar-logo">
             <img src="images/notflix.png" alt="Notflix logo" class="notflix-logo">
         </a>
 
         <!-- hidden when minwidth: 768px -->
-        <button type="button" class="hamburger-button">
+        <button type="button" class="hamburger-button" onclick="toggleNavbar();">
             ☰
         </button>
 
@@ -96,13 +96,13 @@
                 <i class="fa-regular fa-thumbs-up" onclick="
                     toggleFa('fa-thumbs-up'); 
                     changeFa('fa-thumbs-down', 'fa-solid', 'fa-regular')">
-                    <span>like</span>
+                    <span>113.4k</span>
                 </i>
                 ・
                 <i class="fa-regular fa-thumbs-down" onclick="
                     toggleFa('fa-thumbs-down');
                     changeFa('fa-thumbs-up', 'fa-solid', 'fa-regular');">
-                    <span>dislike</span>
+                    <span>1.1k</span>
                 </i>
             </button>
             <button class="share">
@@ -112,7 +112,7 @@
             </button>
             <button class="bookmark">
                 <i class="fa-regular fa-bookmark" onclick="toggleFa('fa-bookmark')">
-                    bookmark
+                    <span>save</span>
                 </i>
             </button>
         </div>
@@ -121,33 +121,29 @@
     <footer>
         <div class="contacts">
             <h3>Contact Info</h3>
-            <a href="#">Jl. Notflix No. 123, Surabaya, Indonesia</a><br>
-            <a href="#">+62 012-3456-7890</a><br>
+            <a href="#">Jl. Notflix No. 123, Surabaya, Indonesia</a>
+            <a href="#">+62 012-3456-7890</a>
             <a href="#">haha@notflix.com</a>
         </div>
         <div class="legal">
             <h3>Legal Links</h3>
-            <a href="#">Privacy Policy</a><br>
-            <a href="#">Terms of Service</a><br>
-            <a href="#">Disclaimer</a><br>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Disclaimer</a>
             <a href="#">Copyright Policy</a>
         </div>
         <div class="socials">
             <h3>Socials</h3>
-            <a href="#"><i class="fa-brands fa-facebook"></i>Facebook</a><br>
-            <a href="#"><i class="fa-brands fa-instagram"></i>Instagram</a><br>
-            <a href="#"><i class="fa-brands fa-x-twitter"></i>X</a><br>
-            <a href="#"><i class="fa-brands fa-linkedin"></i>LinkedIn</a><br>
+            <a href="#"><i class="fa-brands fa-facebook"></i>Facebook</a>
+            <a href="#"><i class="fa-brands fa-instagram"></i>Instagram</a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i>X</a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
             <a href="#"><i class="fa-brands fa-youtube"></i>Youtube</a>
         </div>
         <hr>
         <div class="copyright">
             &copy; 2025 Notflix. All rights reserved.
         </div>
-    </footer>
-
-    <footer>
-
     </footer>
 
     <script>
@@ -167,6 +163,8 @@
             button.classList.remove(pre);
             button.classList.add(post);
         }
+
+        
     </script>
 </body>
 
