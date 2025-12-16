@@ -153,6 +153,10 @@
     color: gold;
 }
 
+.search-items > *:not(:last-child) {
+    border-bottom: 1px solid rgba(86, 86, 88, 0.7);
+}
+
 .hamburger-button {
     grid-area: hamburger;
     place-self: center right;

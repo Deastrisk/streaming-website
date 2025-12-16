@@ -55,6 +55,10 @@ akhire kopas dr movie details */
     color: gold;
 }
 
+.search-items > *:not(:last-child) {
+    border-bottom: 1px solid rgba(86, 86, 88, 0.7);
+}
+
 /* landing page hero section */
 .hero-section {
     background-image: 
