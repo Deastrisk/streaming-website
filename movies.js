@@ -345,7 +345,7 @@ const topMoviesId = [
 
 document.addEventListener('DOMContentLoaded', () => {
     const template = document.getElementById('scrollable-movie-poster-template');
-    const container = getElementById('top-movies-scrollable-container');
+    const container = document.getElementById('top-movies-scrollable-container');
     for (let id of topMoviesId) {
         const clone = template.content.cloneNode(true);
 
