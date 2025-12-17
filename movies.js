@@ -329,6 +329,7 @@ function setPoster(elemId, movieId) {
     const elem = document.getElementById(elemId);
 }
 
+// top movie ids and comments of their titles (NOT SUSTAINABLE)
 const topMoviesId = [
     27,  // interstellar
     2,   // the godfather
@@ -342,10 +343,14 @@ const topMoviesId = [
     21,  // the silence of the lambs
 ]
 
+// sets the poster for top movies
 document.addEventListener('DOMContentLoaded', () => {
     const template = document.getElementById('scrollable-movie-poster-template');
+    if (!template) return;
+
     const container = document.getElementById('top-movies-scrollable-container');
     let i = 1
+    
     for (let id of topMoviesId) {
         const clone = template.content.cloneNode(true);
 
@@ -367,12 +372,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// sets the data for the movie details
 document.addEventListener('DOMContentLoaded', () => {
-    const movieDetails = document.getElementById('movie-details');
+    const movieDetails = document.getElementById('.movie-details');
+    if (!movieDetails) return;
 
+    
+
+    const movieInfo = movieDetails.querySelector('.movie-info');
     
 });
 
+// makes searchbar functional
 function search(id, outId) {
     // text inputan user
     const text = document.getElementById(id).value;
