@@ -327,7 +327,6 @@ function getValue(key, id) {
 
 function setPoster(elemId, movieId) {
     const elem = document.getElementById(elemId);
-    
 }
 
 const topMoviesId = [
@@ -346,12 +345,16 @@ const topMoviesId = [
 document.addEventListener('DOMContentLoaded', () => {
     const template = document.getElementById('scrollable-movie-poster-template');
     const container = document.getElementById('top-movies-scrollable-container');
+    let i = 1
     for (let id of topMoviesId) {
         const clone = template.content.cloneNode(true);
 
         clone.querySelector('a').setAttribute('href', `movie-details.html?id=${id}`);
         clone.querySelector('img').setAttribute('src', `${movies.movies[id].Poster}`);
         clone.querySelector('img').setAttribute('alt', `poster of ${movies.movies.Title}`);
+        clone.querySelector('.top-movie-ranking').textContent = i;
+        clone.querySelector('.top-movie-ranking').setAttribute('shadow', i);
+        i++;
 
         container.appendChild(clone);
     }
