@@ -1,4 +1,4 @@
-// pingine pake json, tpi gtw gmn pakenya jd kopas :P
+// pingine pake json, tpi gtw gmn pakenya jd kopas ke js aja deh :P
 // https://github.com/toedter/movies-demo/blob/master/backend/src/main/resources/static/movie-data/movies-250.json
 const movies = {
     "date": "2022-04-03",
@@ -312,24 +312,21 @@ function getId(key, content) {
     return -1;
 }
 
-function getValue(key, id) {
-    for (let movie of movies.movies) {
-        if (movie.id !== id) {
-            continue;
-        }
+// comment dulu sapa tau kepake
+// function getValue(key, id) {
+//     for (let movie of movies.movies) {
+//         if (movie.id !== Number(id)) {
+//             continue;
+//         }
 
-        return movie[key];
-    }
+//         return movie[key];
+//     }
 
-    console.log("no movie found");
-    return -1;
-}
+//     console.log("no movie found");
+//     return -1;
+// }
 
-function setPoster(elemId, movieId) {
-    const elem = document.getElementById(elemId);
-}
-
-// top movie ids and comments of their titles (NOT SUSTAINABLE)
+// top movie ids and comments of their titles (NOT SUSTAINABLE tpi yasudah)
 const topMoviesId = [
     27,  // interstellar
     2,   // the godfather
@@ -372,15 +369,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// sets the data for the movie details
+// sets the data for movie details
 document.addEventListener('DOMContentLoaded', () => {
-    const movieDetails = document.getElementById('.movie-details');
+    const movieDetails = document.getElementById('movie-details');
+    // return if movie-details doesn't exists for some reaons
     if (!movieDetails) return;
 
+    // gets the id parameter from the key value pair stored in the url
+    const url = new URLSearchParams(window.location.search);
+    const id = url.get('id');
 
+    // returns if id isn't found
+    if (!id) return;
 
+    // sets movie details movie info
     const movieInfo = movieDetails.querySelector('.movie-info');
+    movieInfo.querySelector('.movie-title').textContent = movies.movies[id].Title;
+    movieInfo.querySelector('.movie-dates').textContent = `${movies.movies[id].Year} | ${getValue('Rated', id)} | ${getValue('Runtime', id)}`;
+
+    // sets movie details poster
+    const moviePosterImg = movieDetails.querySelector('.movie-poster img');
+    moviePosterImg.setAttribute('src', `${movies.movies[id].Poster}`);
+    moviePosterImg.setAttribute('alt', `Poster of ${movies.movies[id].Title}`);
     
+    // sets movie summary
+    movieDetails.querySelector('.movie-summary p').textContent = movies.movies[id].Plot;
+
+    // sets rating
+    const movieRatingSpan = movieDetails.querySelector('.movie-rating span');
+    movieRatingSpan.textContent = movies.movies[id].imdbRating;
+    console.log(typeof movies.movies[id].imdbRating);
+    if (Number(movies.movies[id].imdbRating) >= 9) {
+        console.log('test??');
+        movieRatingSpan.style.color = '#fff47f';
+    }
+
+    // sets trailer
+
 });
 
 // makes searchbar functional
@@ -404,7 +429,7 @@ function search(id, outId) {
         // links the elem to movie-details page
         // tpi movie details cmn ada interstellar :')
         // gr2 gw capek 🙏
-        // GAJADI TAMBAHIN FULL DATABASE 250 FILM
+        // GAJADI TAMBAHIN DATABASE 250 FILM
         titleDiv.setAttribute('href', `movie-details.html?id=${getId('Title', movie.Title)}`);
         titleDiv.innerHTML = movie.Title;
         out.appendChild(titleDiv);
