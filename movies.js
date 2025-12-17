@@ -360,6 +360,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+
+
 function search(id, outId) {
     // text inputan user
     const text = document.getElementById(id).value;
