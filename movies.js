@@ -340,7 +340,7 @@ function setPoster(elemId, movieId) {
     
 }
 
-const topMovies = [
+const topMoviesId = [
     27,  // interstellar
     2,   // the godfather
     3,   // the dark knight
@@ -354,8 +354,11 @@ const topMovies = [
 ]
 
 document.addEventListener('DOMContentLoaded', () => {
+    const template = document.getElementById('scrollable-movie-poster-template');
     const container = getElementById('top-movies-scrollable-container');
-    g
+    for (let id of topMoviesId) {
+
+    }
 });
 
 function search(id, outId) {
