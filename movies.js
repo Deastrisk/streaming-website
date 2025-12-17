@@ -416,6 +416,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// randomizes the movie details
+function randomMovie() {
+    return;
+}
+
 // makes searchbar functional
 function search(id, outId) {
     // text inputan user
