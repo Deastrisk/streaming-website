@@ -299,16 +299,6 @@ const movies = {
 //     "True" 
 // }
 
-function setMovieHref(movieId, elemId) {
-    const elem = document.getElementById(elemId);
-    if (!elem) {
-        console.log("no element founc");
-        return;
-    }
-
-    elem.setAttribute('href', `movie-details.html?id=${movieId}`);
-}
-
 function getId(key, content) {
     for (let movie of movies.movies) {
         if (movie[key] !== content) {
@@ -357,7 +347,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const template = document.getElementById('scrollable-movie-poster-template');
     const container = getElementById('top-movies-scrollable-container');
     for (let id of topMoviesId) {
+        const clone = template.content.cloneNode(true);
 
+        clone.querySelector('a').setAttribute('href', `movie-details.html?id=${id}`);
+        clone.querySelector('img').setAttribute('src', `${movies.movies[id].Poster}`);
+        clone.querySelector('img').setAttribute('alt', `poster of ${movies.movies.Title}`);
+
+        container.appendChild(clone);
     }
 });
 
