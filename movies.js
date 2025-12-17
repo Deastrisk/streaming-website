@@ -377,7 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const movieDetails = document.getElementById('.movie-details');
     if (!movieDetails) return;
 
-    
+
 
     const movieInfo = movieDetails.querySelector('.movie-info');
     
@@ -418,7 +418,7 @@ function search(id, outId) {
     return i;
 }
 
-// cukup jelas lah ya
+// cukup jelas lah ya ini nge clear div
 function clearDiv(id) {
     document.getElementById(id).innerHTML = '';
 }
@@ -426,6 +426,10 @@ function clearDiv(id) {
 const searchBar = document.getElementById('search');
 const searchItem = document.getElementById('search-items');
 searchItem.style.display = 'none';
+
+// ngubah display search-items div ke
+// none klo gk ada isi, ke flex klo
+// ada isinya
 document.getElementById('search').addEventListener("input", (event) => {
     clearDiv('search-items');
     const movieCount = search('search', 'search-items');
