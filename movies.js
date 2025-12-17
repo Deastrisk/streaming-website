@@ -349,9 +349,16 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let id of topMoviesId) {
         const clone = template.content.cloneNode(true);
 
+        // adds parameter to the url
         clone.querySelector('a').setAttribute('href', `movie-details.html?id=${id}`);
+
+        // sets the movie's poster link
         clone.querySelector('img').setAttribute('src', `${movies.movies[id].Poster}`);
+
+        // sets alt of the poser
         clone.querySelector('img').setAttribute('alt', `poster of ${movies.movies.Title}`);
+
+        // sets the number for the posetr
         clone.querySelector('.top-movie-ranking').textContent = i;
         clone.querySelector('.top-movie-ranking').setAttribute('shadow', i);
         i++;
@@ -360,7 +367,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+    const movieDetails = document.getElementById('movie-details');
 
+    
+});
 
 function search(id, outId) {
     // text inputan user
@@ -381,8 +392,9 @@ function search(id, outId) {
         titleDiv = document.createElement('a');
         // links the elem to movie-details page
         // tpi movie details cmn ada interstellar :')
-        // gr2 capek 🙏
-        titleDiv.setAttribute('href', 'movie-details.html');
+        // gr2 gw capek 🙏
+        // GAJADI TAMBAHIN FULL DATABASE 250 FILM
+        titleDiv.setAttribute('href', `movie-details.html?id=${getId('Title', movie.Title)}`);
         titleDiv.innerHTML = movie.Title;
         out.appendChild(titleDiv);
         i++;
