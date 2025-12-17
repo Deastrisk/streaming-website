@@ -227,7 +227,7 @@
 .movie-trailer p {
     position: absolute;
     bottom: 30px;
-    left: 40px;
+    right: 40px;
     font-size: clamp(1rem, 2vw, 2rem);
     color: white;
     z-index: 1;
