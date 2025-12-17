@@ -398,9 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // sets rating
     const movieRatingSpan = movieDetails.querySelector('.movie-rating span');
     movieRatingSpan.textContent = movies.movies[id].imdbRating;
-    console.log(typeof movies.movies[id].imdbRating);
     if (Number(movies.movies[id].imdbRating) >= 9) {
-        console.log('test??');
         movieRatingSpan.style.color = '#fff47f';
     }
 
