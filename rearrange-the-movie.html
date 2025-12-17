@@ -157,7 +157,11 @@
                 let x = getXLoc(i);
                 let y = getYLoc(i);
                 cell.classList = 'cell';
+
+                // css variables for background position
                 cell.setAttribute('style', `--data-correct-order: ${i}; --data-correct-x: ${x}; --data-correct-y: ${y};`);
+
+                // custom attribute for javascript
                 cell.setAttribute('data-correct-order', i);
                 cell.setAttribute('current-loc', order);
                 order++;

@@ -407,6 +407,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // sets trailer
     const movieTrailer = movieDetails.querySelector('.movie-trailer');
     movieTrailer.querySelector('p').textContent = `${movies.movies[id].Title} trailer`;
+    
+    // sets trailer link
     const iframe = movieTrailer.querySelector('iframe');
     const trailerLink = movies.movies[id].Trailer;
     if (trailerLink) {
@@ -459,7 +461,7 @@ const searchItem = document.getElementById('search-items');
 searchItem.style.display = 'none';
 
 // ngubah display search-items div ke
-// none klo gk ada isi, ke flex klo
+// none klo gk ada isi, flex klo
 // ada isinya
 document.getElementById('search').addEventListener("input", (event) => {
     clearDiv('search-items');
