@@ -1,4 +1,8 @@
 // pingine pake json, tpi gtw gmn pakenya jd kopas ke js aja deh :P
+// trailer tak tambah manual krn gtw cara pake api buat ngambil otomatis
+// dr youtube
+
+// ↓↓↓↓↓↓↓↓↓  data tak ambil dr sini  ↓↓↓↓↓↓↓↓↓
 // https://github.com/toedter/movies-demo/blob/master/backend/src/main/resources/static/movie-data/movies-250.json
 const movies = {
     "date": "2022-04-03",
