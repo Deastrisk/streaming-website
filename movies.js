@@ -376,6 +376,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+function formatNumber(num) {
+    if (num >= 1000000000) {
+        return `${(num / 1000000000).toFixed(2)}B`;
+    } else if (num >= 1000000) {
+        return `${(num / 1000000).toFixed(2)}M`;
+    } else if (num >= 1000) {
+        return `${(num / 1000).toFixed(2)}K`;
+    } else {
+        return `num`;
+    }
+}
+
 // sets the data for movie details
 document.addEventListener('DOMContentLoaded', () => {
     const movieDetails = document.getElementById('movie-details');
@@ -438,6 +450,14 @@ document.addEventListener('DOMContentLoaded', () => {
         '--movie-details-bg',
         `linear-gradient(rgba(62, 61, 61, 0.8), rgba(62, 61, 61, 0.8)), url(${movies.movies[id].Poster})`
     );
+
+    // sets like and dislikes
+    // regex replaces all commas with nothing thereby removing it
+    const votes = movies.movies[id].imdbVotes.replace(/,/g, '');
+    likes = movies.movies[id].imdbRating * votes;
+    dislikes = votes - likes;
+
+    
 });
 
 // randomizes the movie details
