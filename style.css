@@ -362,7 +362,7 @@
     font-size: clamp(min(2dvw, 1rem), .5rem + 1dvw, 1rem);
 }
 
-.movie-reactions button {
+.movie-reactions > * {
     color: white;
     border: #454545;
     background-color: #343f4a;
@@ -383,6 +383,27 @@
 
 .like-dislike span {
     display: inline;
+}
+
+.like-dislike i:active {
+    animation-name: popUpDown;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-iteration-count: 3;
+    animation-fill-mode: forwards;
+}
+
+@keyframes popUpDown {
+    0% {
+        transform: translate(0, 0);
+    }
+    30%,
+    50% {
+        transform: translateY(-1rem);
+    }
+    100% {
+        transform: translateY(0);
+    }
 }
 
 
@@ -452,15 +473,6 @@ footer hr {
 
 .copyright {
     grid-area: copyright;
-}
-
-@keyframes slideUp {
-    0% {
-        transform: translate(0);
-    }
-    100% {
-        transform: translate(0);
-    }
 }
 
 /* width <= 350px */
