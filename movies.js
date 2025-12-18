@@ -428,14 +428,25 @@ document.addEventListener('DOMContentLoaded', () => {
         li.textContent = genre;
         genreUl.appendChild(li);
     }
-    console.log(genreUl, movieGenresUl);
     movieGenresUl.appendChild(genreUl);
 });
 
 // randomizes the movie details
-function randomMovie() {
-    return;
-}
+document.addEventListener('DOMContentLoaded', () => {
+    const randomMovie = document.getElementById('random-movie');
+    randomMovie.addEventListener('mousedown', (event) => {
+        if (event.button != 0) return;
+        const movieId = Math.floor(Math.random() * movies.movies.length);
+        // get the url
+        const url = new URL(window.location.href);
+
+        // appends the parameter to the url
+        url.searchParams.set('id', movieId);
+
+        // set the url to the new url without updating the page
+        window.history.pushState({}, '', url);
+    })
+});
 
 // makes searchbar functional
 function search(id, outId) {

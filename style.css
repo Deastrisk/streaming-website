@@ -216,12 +216,16 @@
     grid-area: trailer;
     position: relative;
     padding: 10px 10px;
+    border: 0;
+    outline: none;
 }
 
 .movie-trailer iframe {
     width: 100%;
     aspect-ratio: 16 / 9;
     border-radius: 5px;
+    border: 0;
+    outline: none;
 }
 
 .movie-trailer p {
@@ -337,6 +341,7 @@
     width: clamp(90%, 160px + 50%, 96%);
     aspect-ratio: 16 / 9;
     padding: 10px 0;
+    border: none;
 }
 
 .movie-reactions {
