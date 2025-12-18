@@ -434,17 +434,17 @@ document.addEventListener('DOMContentLoaded', () => {
 // randomizes the movie details
 document.addEventListener('DOMContentLoaded', () => {
     const randomMovie = document.getElementById('random-movie');
+
+    // change the href on click
     randomMovie.addEventListener('mousedown', (event) => {
         if (event.button != 0) return;
         const movieId = Math.floor(Math.random() * movies.movies.length);
-        // get the url
-        const url = new URL(window.location.href);
+        // get the link element
+        const link = randomMovie.parentElement;
 
-        // appends the parameter to the url
-        url.searchParams.set('id', movieId);
-
-        // set the url to the new url without updating the page
-        window.history.pushState({}, '', url);
+        // appends the parameter to the href url
+        currentLink = link.getAttribute('href');
+        link.setAttribute('href', `${currentLink}?id=${movieId}`);
     })
 });
 
