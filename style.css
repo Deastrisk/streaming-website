@@ -258,6 +258,7 @@
     grid-area: summary;
     padding: 0 max(5px, 2%) 0 0;
     font-size: clamp(1rem, 2.5dvw, 1.5rem);
+    text-wrap: wrap;
 }
 
 .movie-summary h3 {
@@ -268,6 +269,7 @@
 
 .movie-summary p {
     font-size: min(.9em, 1rem);
+    margin-bottom: 1rem;
 }
 
 .movie-genres {

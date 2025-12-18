@@ -412,6 +412,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (trailerLink) {
         iframe.setAttribute('src', trailerLink);
     }
+
+    // sets genre
+    const movieGenresUl = movieDetails.querySelector('.movie-genres');
+    const genreUl = document.createElement('ul');
+
+    // splits string of genres into a list
+    const genreList = movies.movies[id].Genre.split(', ');
+    for (let genre of genreList) {
+        const li = document.createElement('li');
+        li.textContent = genre;
+        genreUl.appendChild(li);
+    }
+    console.log(genreUl, movieGenresUl);
+    movieGenresUl.appendChild(genreUl);
 });
 
 // randomizes the movie details
