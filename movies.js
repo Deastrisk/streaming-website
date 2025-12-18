@@ -344,6 +344,9 @@ const topMoviesId = [
     21,  // the silence of the lambs
 ]
 
+let likes = 0;
+let dislikes = 0;
+
 // sets the poster for top movies
 document.addEventListener('DOMContentLoaded', () => {
     const template = document.getElementById('scrollable-movie-poster-template');
@@ -429,12 +432,18 @@ document.addEventListener('DOMContentLoaded', () => {
         genreUl.appendChild(li);
     }
     movieGenresUl.appendChild(genreUl);
+
+    // sets background image
+    movieDetails.style.setProperty(
+        '--movie-details-bg',
+        `linear-gradient(rgba(62, 61, 61, 0.8), rgba(62, 61, 61, 0.8)), url(${movies.movies[id].Poster})`
+    );
 });
 
-// randomizes the movie details &
-// sets the navbar movie button to top movie
+// randomizes the movie details
 document.addEventListener('DOMContentLoaded', () => {
     const randomMovie = document.getElementById('random-movie');
+    if (!randomMovie) return;
 
     // randomizes the href on click
     randomMovie.addEventListener('mousedown', (event) => {
@@ -446,11 +455,17 @@ document.addEventListener('DOMContentLoaded', () => {
         // appends the parameter to the href url
         currentLink = link.getAttribute('href');
         link.setAttribute('href', `${currentLink}?id=${movieId}`);
-    })
+    });
+});
 
-    const movieNavbar = document.getElementById('nav-movie-page');
-    const movieNavbarLink = movieNavbar.getAttribute('href');
-    movieNavbar.setAttribute('href', `${movieNavbarLink}?id=${topMoviesId[0]}`);
+document.addEventListener('DOMContentLoaded', () => {
+    // sets the navbar movie button to top movie
+    const movieNavbar = document.getElementsByClassName('nav-movie-page');
+
+    for (let movie of movieNavbar) {
+        const movieLink = movie.getAttribute('href');
+        movie.setAttribute('href', `${movieLink}?id=${topMoviesId[0]}`);
+    }
 });
 
 // makes searchbar functional

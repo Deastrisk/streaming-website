@@ -24,7 +24,7 @@
         <!-- shown when min-width: 768px or dropdown is on -->
         <div class="navbar-pages">
             <a href="landing.html" class="nav-item">Home</a>
-            <a href="movie-details.html" class="nav-item active" id="nav-movie-page">Movies</a>
+            <a href="movie-details.html" class="nav-item active nav-movie-page">Movies</a>
             <a href="rearrange-the-movie.html" class="nav-item">Game</a>
         </div>
 
@@ -43,19 +43,19 @@
     <!-- movie details section -->
     <section id="movie-details">
         <div class="movie-trailer">
-            <p>Interstellar trailer</p>
+            <p>No Trailer</p>
             <!-- anggep bisa di play :) -->
             <iframe id="trailer" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
         </div>
 
         <div class="movie-poster">
-            <img src="https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
-                alt="interstellar poster">
+            <img src=""
+                alt="No image">
         </div>
 
         <div class="movie-info">
-            <h2 class="movie-title">Interstellar</h2>
-            <p class="movie-dates">2014 | PG-13 | 2h 49m</p>
+            <h2 class="movie-title">-</h2>
+            <p class="movie-dates">- | - | -</p>
         </div>
 
         <div class="movie-summary">
@@ -63,8 +63,7 @@
                 Summary
             </h3>
             <p>
-                When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to
-                pilot a spacecraft, along with a team of researchers, to find a new planet for humans.
+                ...
             </p>
         </div>
 
@@ -74,7 +73,7 @@
         </div>
 
         <div class="movie-rating">
-            &starf;<span>9.9</span>/10
+            &starf;<span> - </span>/10
         </div>
     </section>
 
@@ -91,13 +90,13 @@
                 <i class="fa-regular fa-thumbs-up" onclick="
                     toggleFa('fa-thumbs-up'); 
                     changeFa('fa-thumbs-down', 'fa-solid', 'fa-regular')">
-                    <span>113.4k</span>
+                    <span id="like-count" data-count="0">0</span>
                 </i>
                 ・
                 <i class="fa-regular fa-thumbs-down" onclick="
                     toggleFa('fa-thumbs-down');
                     changeFa('fa-thumbs-up', 'fa-solid', 'fa-regular');">
-                    <span class="dislike-count">1.1k</span>
+                    <span class="dislike-count" id="dislike-count" data-count="0">0</span>
                 </i>
             </button>
             <button class="share">

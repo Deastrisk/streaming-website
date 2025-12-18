@@ -194,6 +194,10 @@
     overflow: hidden;
 }
 
+:root {
+    --movie-details-bg: 'linear-gradient(rgba(62, 61, 61, 0.8), rgba(62, 61, 61, 0.8)),url("https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg")';
+}
+
 #movie-details::before {
     content: '';
     position: absolute;
@@ -202,9 +206,7 @@
     right: -20px;
     left: -20px;
     background-color: rgba(86, 86, 88, 0.5);
-    background-image: 
-        linear-gradient(rgba(62, 61, 61, 0.8), rgba(62, 61, 61, 0.8)),
-        url("https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg");
+    background-image: var(--movie-details-bg);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
