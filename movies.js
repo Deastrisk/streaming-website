@@ -431,11 +431,12 @@ document.addEventListener('DOMContentLoaded', () => {
     movieGenresUl.appendChild(genreUl);
 });
 
-// randomizes the movie details
+// randomizes the movie details &
+// sets the navbar movie button to top movie
 document.addEventListener('DOMContentLoaded', () => {
     const randomMovie = document.getElementById('random-movie');
 
-    // change the href on click
+    // randomizes the href on click
     randomMovie.addEventListener('mousedown', (event) => {
         if (event.button != 0) return;
         const movieId = Math.floor(Math.random() * movies.movies.length);
@@ -446,6 +447,10 @@ document.addEventListener('DOMContentLoaded', () => {
         currentLink = link.getAttribute('href');
         link.setAttribute('href', `${currentLink}?id=${movieId}`);
     })
+
+    const movieNavbar = document.getElementById('nav-movie-page');
+    const movieNavbarLink = movieNavbar.getAttribute('href');
+    movieNavbar.setAttribute('href', `${movieNavbarLink}?id=${topMoviesId[0]}`);
 });
 
 // makes searchbar functional
