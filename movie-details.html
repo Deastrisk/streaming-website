@@ -90,8 +90,10 @@
                 <i class="fa-regular fa-thumbs-up" onclick="
                     toggleFa('fa-thumbs-up'); 
                     changeFa('fa-thumbs-down', 'fa-solid', 'fa-regular')">
+
                     <span id="like-count">N/A</span>
                 </i>
+
                 ・
                 <i class="fa-regular fa-thumbs-down" onclick="
                     toggleFa('fa-thumbs-down');
@@ -147,9 +149,11 @@
             if (button.classList.contains('fa-solid')) {
                 button.classList.remove('fa-solid');
                 button.classList.add('fa-regular');
+                // button.classList.remove('active');
             } else if (button.classList.contains('fa-regular')) {
                 button.classList.remove('fa-regular');
                 button.classList.add('fa-solid');
+                // button.classList.add('active');
             }
         }
 
@@ -157,6 +161,7 @@
             const button = document.getElementsByClassName(changed)[0];
             button.classList.remove(pre);
             button.classList.add(post);
+            // changed.classList.remove('active');
         }
 
         function toggleNavbar() {

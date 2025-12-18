@@ -385,26 +385,31 @@
     display: inline;
 }
 
-.like-dislike i:active {
-    animation-name: popUpDown;
-    animation-duration: 3s;
-    animation-timing-function: linear;
-    animation-iteration-count: 3;
+/* gk jd animasi wes kecapeken hbs uas gk ada energi */
+/* .like-dislike i.active {
+    animation-name: pop;
+    animation-duration: 500ms;
+    animation-timing-function: cubic-bezier(1,1.7,0,-0.58);
+    animation-delay: 0;
+    animation-iteration-count: 1;
+    animation-direction: normal;
     animation-fill-mode: forwards;
 }
 
-@keyframes popUpDown {
+@keyframes pop {
     0% {
-        transform: translate(0, 0);
+        transform: scale(1) translateY(0);
     }
-    30%,
+    30% {
+        transform: scale(1.3) translateY(-4px);
+    }
     50% {
-        transform: translateY(-1rem);
+        transform: scale(0.95) translateY(0);
     }
     100% {
-        transform: translateY(0);
+        transform: scale(1) translateY(0);
     }
-}
+} */
 
 
 /* footer section */
