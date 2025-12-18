@@ -235,8 +235,13 @@
     bottom: 80px;
     right: 30px;
     font-size: clamp(1rem, 2dvw, 2rem);
+    max-width: 30ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-weight: 700;
     color: white;
+    text-align: right;
     z-index: 1;
 }
 
@@ -448,6 +453,8 @@ footer hr {
 .copyright {
     grid-area: copyright;
 }
+
+@keyframes like
 
 /* width <= 350px */
 @media (max-width: 350px) {
